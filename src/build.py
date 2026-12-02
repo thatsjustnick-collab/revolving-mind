@@ -35,7 +35,7 @@ PAGES = {  # key: (slug, nav label)
     "terms": ("terms", "Terms of Use"),
     "privacy": ("privacy", "Privacy Policy"),
 }
-NAV = ["services", "pricing", "process", "athletes", "investments", "blog"]
+NAV = ["services", "pricing", "process", "athletes", "investments"]
 
 def L(key, frag=""):
     slug = PAGES[key][0]
