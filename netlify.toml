@@ -1,0 +1,8 @@
+# Netlify settings for revolvingmindmedia.com
+# The site is pre-built: src/build.py writes everything into site/, which is committed.
+[build]
+  publish = "site"
+  command = ""
+
+[functions]
+  directory = "netlify/functions"

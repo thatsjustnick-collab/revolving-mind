@@ -1,0 +1,70 @@
+# Revolving Mind Media
+
+> AI-powered, full-service boutique marketing agency based in Dallas, Texas, working with clients across the United States. UX, design, development, and marketing experts who use AI to move faster and charge less.
+
+## Services
+- Website design & development: Fast, mobile-first websites designed around how your customers actually decide. Built for Google, AI search, and conversion, and connected to your CRM and booking from launch. From $1,997.
+- UX & UI design: User experience is where marketing wins or loses. Our UX team researches how your customers think, designs the path they take, and tests it before anything ships. From $1,497.
+- Backend & marketing automation: The plumbing behind your marketing. We set up the CRM, automate follow-up, route every lead, and give you a dashboard that shows what's working. From $2,497.
+- Client portals & web apps: Secure, branded portals and custom tools that make you easier to work with. Designed around your workflow and built to grow with you. From $7,500.
+- AI systems: Put AI to work in your business, not just in your marketing. Assistants that answer, qualify, and book around the clock, plus content and search built for the AI era. From $1,497 + $197/mo.
+- Digital strategy & customer journey: Before we build anything, we map how strangers become customers and where your journey leaks. Then we execute the plan, end to end. From $997.
+- Digital ads, SEO & social: Monthly management across search, ads, social, email, and reviews, run by certified partners and reported in plain English. From $1,497/mo.
+- Brand building & design: Positioning, identity, and design that make you look like the established choice, across your website, social, and everything you print. From $2,497.
+- Collateral design & printing: Business cards, brochures, signage, and event materials designed in-house and delivered printed, so your print and digital brand match. From $197/piece.
+
+## Pricing (fixed, published up front)
+### Websites
+- Launch Site: $1,997. Turnaround: 2 weeks.
+- Growth Site: $4,997. Turnaround: 3–4 weeks.
+- Custom Build: from $9,997. Turnaround: 6–8 weeks.
+### Monthly plans
+- Care: $297/mo. Turnaround: Starts in 48 hours.
+- Growth: $1,497/mo. Turnaround: Starts in 1 week.
+- Full Engine: $3,497/mo. Turnaround: Starts in 2 weeks.
+- Note: Ads management covers up to $10,000 a month in ad spend. Ad spend is paid directly to Google and Meta, never marked up.
+### Systems & development
+- CRM & Automation Build-out: $2,497. Turnaround: 2–3 weeks.
+- AI Assistant & Receptionist: $1,497 + $197/mo. Turnaround: 1–2 weeks.
+- Client Portal: from $7,500. Turnaround: 6–10 weeks.
+- Custom Web App: from $15,000. Turnaround: 8–14 weeks.
+### Strategy, UX & brand
+- Customer Journey Roadmap: $997. Turnaround: 1–2 weeks.
+- UX Audit: $1,497. Turnaround: 1–2 weeks.
+- Brand Identity: $2,497. Turnaround: 2–3 weeks.
+- Print & Collateral: from $197/piece. Turnaround: 3–5 business days.
+- Monthly plans have a 3-month minimum, then month-to-month.
+- Projects are 50% to start and 50% at launch.
+
+## Process
+1. Free strategy call (30 minutes): We learn your business, your goals, and what's in the way. No pitch deck, no pressure.
+2. Fixed-price proposal (Within 2 business days): A clear scope, a fixed price, and a real launch date. No hourly billing and no surprise invoices.
+3. Kickoff & discovery (Week 1): A 60-minute kickoff, a short questionnaire, and access to your accounts. Then we get to work.
+4. Design & build (Weeks 1 to 8, by package): Our UX and design team leads, AI speeds up the production, and you review real progress every week.
+5. Launch (On the date we promised): We test everything on every device, launch, and train your team on what we built.
+6. Grow (Every month after): On a monthly plan, we keep improving: more traffic, more leads, better conversion, and clear reports.
+
+## Athlete marketing
+Personal branding, NIL and endorsement deals, media training, social media, and appearances for high school, college, and professional athletes.
+
+## Revolving Mind Investments
+Long-term investments in quality small businesses with up to $2 million in annual earnings, paired with marketing and operating support.
+
+## Pages
+- Home: https://revolvingmindmedia.com/
+- Services: https://revolvingmindmedia.com/services
+- Pricing: https://revolvingmindmedia.com/pricing
+- How it works: https://revolvingmindmedia.com/how-it-works
+- Athletes: https://revolvingmindmedia.com/athletes
+- Investments: https://revolvingmindmedia.com/investments
+- Blog: https://revolvingmindmedia.com/blog/
+- Contact: https://revolvingmindmedia.com/contact
+- Terms of Use: https://revolvingmindmedia.com/terms
+- Privacy Policy: https://revolvingmindmedia.com/privacy
+
+## Latest articles (educational, not professional advice)
+- [How AI Assistants Decide Which Local Businesses to Mention](https://revolvingmindmedia.com/blog/how-ai-assistants-decide-which-businesses-to-mention) (2026-12-02): A plain-English look at generative engine optimization (GEO), where ChatGPT and Google's AI answers get their information, and why only a few businesses get named.
+
+## Contact
+- Email: info@revolvingmindmedia.com
+- Website: https://revolvingmindmedia.com/

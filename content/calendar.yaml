@@ -1,0 +1,82 @@
+# Revolving Mind Media blog calendar. One educational post every Monday.
+# status: planned -> published. The weekly task writes the post whose date matches the Monday it runs,
+# then sets status to published. When the list runs out, it adds the next 4 topics, rotating categories.
+# related: the site page the post links to once, naturally (services#<id>, pricing, how-it-works, athletes).
+posts:
+  - date: 2026-12-02
+    status: published
+    category: AI search
+    title: How AI Assistants Decide Which Local Businesses to Mention
+    related: services#ai
+  - date: 2026-12-07
+    status: planned
+    category: CRM & automation
+    title: "What a CRM Actually Does for a Small Business"
+    angle: Define a CRM in plain terms, what it tracks, how pipelines and follow-up work, common types of CRMs, and what changes for a team that adopts one. Educational, no product recommendations.
+    related: services#backend
+  - date: 2026-12-14
+    status: planned
+    category: AI systems
+    title: "How AI Receptionists Work: A Plain-English Guide"
+    angle: How AI phone and chat assistants answer, qualify, and book; how they hand off to people; known limits; privacy and disclosure considerations businesses commonly weigh.
+    related: services#ai
+  - date: 2026-12-21
+    status: planned
+    category: Strategy
+    title: "What Is a Customer Journey Map?"
+    angle: Define stages (awareness to loyalty), touchpoints, how teams build one, and a simple worked example for a local service business.
+    related: services#strategy
+  - date: 2026-12-28
+    status: planned
+    category: UX & design
+    title: "Why Visitors Leave a Website: The Basics of UX"
+    angle: Common reasons people leave (speed, clarity, mobile layout, trust), what bounce rate and engagement mean, and how UX teams measure and test.
+    related: services#ux
+  - date: 2027-01-04
+    status: planned
+    category: Local search
+    title: "Google Business Profile Explained"
+    angle: What a Google Business Profile is, what information it shows, how it relates to maps and AI answers, and the factors research associates with local visibility.
+    related: services#growth
+  - date: 2027-01-11
+    status: planned
+    category: Websites
+    title: "What Goes Into the Cost of a Website"
+    angle: The components that drive cost (design, content, features, integrations, hosting, maintenance) and why ranges vary. Cite public industry ranges; no quotes or recommendations.
+    related: pricing
+  - date: 2027-01-18
+    status: planned
+    category: Client portals
+    title: "Client Portals Explained: What They Are and Who Uses Them"
+    angle: What a client portal does (secure login, documents, payments, messaging), industries that commonly use them, and security basics in general terms.
+    related: services#portals
+  - date: 2027-01-25
+    status: planned
+    category: Ads & social
+    title: "Google Ads vs. Meta Ads: How They Differ"
+    angle: Search intent vs. social discovery, how each auction and targeting model works, common metrics, and how businesses commonly think about the two. No budget advice.
+    related: services#growth
+  - date: 2027-02-01
+    status: planned
+    category: Brand
+    title: "What Is a Brand Identity System?"
+    angle: Logo, color, typography, voice, guidelines, and why consistency matters across web, social, and print. Use well-known public examples in general terms.
+    related: services#brand
+  - date: 2027-02-08
+    status: planned
+    category: Athletes
+    title: "NIL Basics: How Name, Image, and Likeness Deals Work"
+    angle: What NIL means, the general types of deals, how rules differ by state and school, and why athletes consult compliance offices. Strictly educational; clearly not legal advice.
+    related: athletes
+  - date: 2027-02-15
+    status: planned
+    category: CRM & automation
+    title: "How Email and Text Follow-Up Sequences Work"
+    angle: What automated sequences are, triggers and timing, consent and opt-out basics (CAN-SPAM, TCPA in general terms), and how teams measure them.
+    related: services#backend
+  - date: 2027-02-22
+    status: planned
+    category: Print
+    title: "Why Print Still Matters in a Digital Brand"
+    angle: Where print fits (events, leave-behinds, signage), how it connects to digital (QR codes, consistent branding), and basic print terms (bleed, CMYK, paper weight).
+    related: services#print
