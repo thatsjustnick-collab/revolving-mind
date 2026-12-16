@@ -1,0 +1,63 @@
+# revolvingmindmedia.com: search engines and AI assistants are welcome to read this site.
+
+User-agent: Googlebot
+Allow: /
+Disallow: /thanks
+
+User-agent: Bingbot
+Allow: /
+Disallow: /thanks
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /thanks
+
+User-agent: GPTBot
+Allow: /
+Disallow: /thanks
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /thanks
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /thanks
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /thanks
+
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /thanks
+
+User-agent: Claude-User
+Allow: /
+Disallow: /thanks
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /thanks
+
+User-agent: Perplexity-User
+Allow: /
+Disallow: /thanks
+
+User-agent: Applebot
+Allow: /
+Disallow: /thanks
+
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /thanks
+
+User-agent: DuckDuckBot
+Allow: /
+Disallow: /thanks
+
+User-agent: *
+Allow: /
+Disallow: /thanks
+
+Sitemap: https://revolvingmindmedia.com/sitemap.xml

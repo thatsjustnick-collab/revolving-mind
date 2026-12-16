@@ -663,7 +663,7 @@ SEO = {
           "The terms that govern use of revolvingmindmedia.com, including our educational-content disclaimer, limitation of liability, and governing law.",
           "terms of use, website terms, disclaimer"),
  "privacy": ("Privacy Policy | Revolving Mind Media",
-          "How Revolving Mind Media collects, uses, and protects information submitted through revolvingmindmedia.com.",
+          "How Revolving Mind Media collects, uses, stores, and protects the information people share through revolvingmindmedia.com, and the choices they have.",
           "privacy policy"),
 }
 
@@ -877,7 +877,13 @@ def blog_index(posts):
     else:
         feat = post_card(posts[0], True)
         rest = "".join(post_card(p) for p in posts[1:])
-        body = f'''<section class="sec"><div class="wrap">{feat}{f'<div class="post-grid-list">{rest}</div>' if rest else ''}
+        topics = sorted({q["category"] for q in posts})
+        intro = (f'<p class="lede-soft" style="max-width:760px;margin-bottom:36px">The Revolving Mind Media blog explains how modern marketing works, in plain English. '
+                 'Each article answers the questions business owners search most often about websites, user experience, CRM and automation, AI systems, '
+                 'AI search (sometimes called generative engine optimization), local search, client portals, digital ads, brand identity, print, and athlete marketing. '
+                 'Every article cites its sources, opens with key takeaways, and ends with a short FAQ, so the main points are easy to scan or quote. '
+                 f'Topics covered so far: {", ".join(topics)}. A new article is published every Monday.</p>')
+        body = f'''<section class="sec"><div class="wrap">{intro}{feat}{f'<div class="post-grid-list">{rest}</div>' if rest else ''}
 <p class="fine" style="margin-top:40px">Articles are educational and are not professional advice. See our <a href="{L('terms')}">Terms of Use</a>. Follow along with the <a href="{SITE}/rss.xml">RSS feed</a>.</p></div></section>'''
     return hero + body
 
@@ -932,7 +938,8 @@ def post_page(p, posts):
     if faqs: g.append(faq_ld([(f["q"], f["a"]) for f in faqs]))
     ldj = json.dumps({"@context": "https://schema.org", "@graph": g}, ensure_ascii=False)
     extra = f'<meta property="article:published_time" content="{p["date"].isoformat()}">\n<meta property="article:modified_time" content="{p["updated"].isoformat()}">\n<meta property="article:section" content="{esc(p["category"])}">'
-    hd = head_custom(f'{p["title"]} | Revolving Mind Media', p["description"], p.get("keywords", ""), post_url(p, True), ldj,
+    full = f'{p["title"]} | Revolving Mind Media'
+    hd = head_custom(full if len(full) <= 65 else (f'{p["title"]} | RMM' if len(p["title"]) <= 59 else p["title"]), p["description"], p.get("keywords", ""), post_url(p, True), ldj,
                      og_image=post_img(p, "cover.png", True), og_alt=p.get("cover_alt", p["title"]), og_type="article", extra=extra)
     js = "site.js" if MODE == "preview" else "/site.js"
     battr = ' data-preview="1"' if MODE == "preview" else ""
@@ -1017,11 +1024,28 @@ def llms():
             "## Contact", f"- Email: {EMAIL}", f"- Website: {SITE}/", ""]
     return "\n".join(out)
 
+# Date each page's content last changed. Update a page's date whenever its content changes
+# (the monthly SEO task does this), so search engines know what is fresh.
+PAGE_UPDATED = {"home": "2026-12-02", "services": "2026-12-02", "pricing": "2026-12-02", "process": "2026-12-02",
+                "athletes": "2026-12-02", "investments": "2026-12-02", "contact": "2026-12-02",
+                "terms": "2026-12-02", "privacy": "2026-12-02"}
+
+AI_CRAWLERS = ["Googlebot", "Bingbot", "Google-Extended", "GPTBot", "OAI-SearchBot", "ChatGPT-User",
+               "ClaudeBot", "Claude-SearchBot", "Claude-User", "PerplexityBot", "Perplexity-User",
+               "Applebot", "Applebot-Extended", "DuckDuckBot"]
+
+def robots():
+    out = ["# revolvingmindmedia.com: search engines and AI assistants are welcome to read this site.", ""]
+    for bot in AI_CRAWLERS:
+        out += [f"User-agent: {bot}", "Allow: /", "Disallow: /thanks", ""]
+    out += ["User-agent: *", "Allow: /", "Disallow: /thanks", "", f"Sitemap: {SITE}/sitemap.xml", ""]
+    return "\n".join(out)
+
 def sitemap():
     pri = {"home": "1.0", "pricing": "0.9", "services": "0.9", "process": "0.7", "contact": "0.7", "athletes": "0.6", "investments": "0.5", "blog": "0.8", "terms": "0.2", "privacy": "0.2"}
     latest = POSTS[0]["date"].isoformat() if POSTS else "2026-12-02"
-    lm = {"blog": latest, "terms": "2026-12-02", "privacy": "2026-12-02"}
-    urls = "".join(f'  <url>\n    <loc>{SITE}/{"blog/" if k == "blog" else PAGES[k][0]}</loc>\n    <lastmod>{lm.get(k, "2026-12-02")}</lastmod>\n    <priority>{pri[k]}</priority>\n  </url>\n' for k in PAGES)
+    lm = dict(PAGE_UPDATED, blog=latest)
+    urls = "".join(f'  <url>\n    <loc>{SITE}/{"" if k == "home" else "blog/" if k == "blog" else PAGES[k][0]}</loc>\n    <lastmod>{lm.get(k, "2026-12-02")}</lastmod>\n    <priority>{pri[k]}</priority>\n  </url>\n' for k in PAGES)
     urls += "".join(f'  <url>\n    <loc>{post_url(p, True)}</loc>\n    <lastmod>{p["updated"].isoformat()}</lastmod>\n    <priority>0.7</priority>\n  </url>\n' for p in POSTS)
     return f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n'
 
@@ -1064,6 +1088,7 @@ def main():
     if MODE == "site":
         open(os.path.join(OUT, "llms.txt"), "w").write(llms())
         open(os.path.join(OUT, "sitemap.xml"), "w").write(sitemap())
+        open(os.path.join(OUT, "robots.txt"), "w").write(robots())
     print("built", MODE, "->", OUT, "| posts live:", [p["slug"] for p in POSTS], "| build date:", TODAY)
 
 if __name__ == "__main__":
