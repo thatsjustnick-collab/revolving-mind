@@ -2,7 +2,7 @@
 title: How AI Assistants Decide Which Local Businesses to Mention
 slug: how-ai-assistants-decide-which-businesses-to-mention
 date: 2026-12-02
-updated: 2026-12-02
+updated: 2026-12-22
 category: AI search
 description: A plain-English look at generative engine optimization (GEO), where ChatGPT and Google's AI answers get their information, and why only a few businesses get named.
 keywords: generative engine optimization, GEO, AI search, ChatGPT local business, Google AI Overviews, AI visibility, local SEO
@@ -88,7 +88,7 @@ For most local businesses, GEO isn't a separate project. The foundations are lar
 
 What's different is the emphasis. AI assistants reward information that is easy to quote, specific, and consistent everywhere it appears. A page that opens with a direct answer and backs it with concrete details is easier for both people and AI to use.
 
-For a closer look at how AI tools are used inside businesses, from chat assistants to automated follow-up, see our overview of [AI systems](/services#ai).
+For a closer look at how AI tools are used inside businesses, from chat assistants to automated follow-up, see our overview of [AI systems](/services#ai) and our guide to [how AI receptionists work](/blog/how-ai-receptionists-work).
 
 ## Sources
 

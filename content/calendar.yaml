@@ -8,22 +8,22 @@ posts:
     category: AI search
     title: How AI Assistants Decide Which Local Businesses to Mention
     related: services#ai
-  - date: 2026-12-07
-    status: planned
+  - date: 2026-12-22
+    status: published
     category: CRM & automation
     title: "What a CRM Actually Does for a Small Business"
     angle: Define a CRM in plain terms, what it tracks, how pipelines and follow-up work, common types of CRMs, and what changes for a team that adopts one. Educational, no product recommendations.
     related: services#backend
-  - date: 2026-12-14
-    status: planned
+  - date: 2026-12-22
+    status: published
     category: AI systems
     title: "How AI Receptionists Work: A Plain-English Guide"
     angle: How AI phone and chat assistants answer, qualify, and book; how they hand off to people; known limits; privacy and disclosure considerations businesses commonly weigh.
     related: services#ai
-  - date: 2026-12-21
-    status: planned
+  - date: 2026-12-22
+    status: published
     category: Strategy
-    title: "What Is a Customer Journey Map?"
+    title: "What Is a Customer Journey Map? A Simple Guide"
     angle: Define stages (awareness to loyalty), touchpoints, how teams build one, and a simple worked example for a local service business.
     related: services#strategy
   - date: 2026-12-28

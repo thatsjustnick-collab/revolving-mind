@@ -63,6 +63,9 @@ Long-term investments in quality small businesses with up to $2 million in annua
 - Privacy Policy: https://revolvingmindmedia.com/privacy
 
 ## Latest articles (educational, not professional advice)
+- [How AI Receptionists Work: A Plain-English Guide](https://revolvingmindmedia.com/blog/how-ai-receptionists-work) (2026-12-22): How AI phone and chat receptionists answer, qualify, and book, where they hand off to people, their known limits, and the privacy questions businesses weigh.
+- [What a CRM Actually Does for a Small Business](https://revolvingmindmedia.com/blog/what-a-crm-does-for-a-small-business) (2026-12-22): A plain-English guide to CRM software for small businesses, covering what it tracks, how pipelines and follow-up work, and what changes when a team adopts one.
+- [What Is a Customer Journey Map? A Simple Guide](https://revolvingmindmedia.com/blog/what-is-a-customer-journey-map) (2026-12-22): What a customer journey map is, the five parts most maps share, how teams build one, and a worked example for a local service business in plain English.
 - [How AI Assistants Decide Which Local Businesses to Mention](https://revolvingmindmedia.com/blog/how-ai-assistants-decide-which-businesses-to-mention) (2026-12-02): A plain-English look at generative engine optimization (GEO), where ChatGPT and Google's AI answers get their information, and why only a few businesses get named.
 
 ## Contact
