@@ -82,7 +82,7 @@
   var gf = $('grade');
   var qg = $('qg');
   if (qg) qg.addEventListener('submit', function (e) { e.preventDefault(); var v = $('qg-url').value.trim(); if (!v) { $('qg-url').focus(); return; } location.href = RMM.grader + '?url=' + encodeURIComponent(v); });
-  var SAMPLE = { host: 'samplebusiness.com', overall: 61, cats: { speed: 75, seo: 71, ai: 38 }, top: ['Business details for machines', 'Search description', 'Questions answered'], checks: [
+  var SAMPLE = { host: 'a small business site', overall: 61, cats: { speed: 75, seo: 71, ai: 38 }, top: ['Business details for machines', 'Search description', 'Questions answered'], checks: [
     { cat: 'speed', name: 'Server response', status: 'part', detail: 'The server answered in 0.9 seconds.', fix: 'Faster hosting or page caching gets the first response under 0.6 seconds.' },
     { cat: 'speed', name: 'Compression', status: 'pass', detail: "The page is compressed when it's sent.", fix: '' },
     { cat: 'speed', name: 'Scripts', status: 'part', detail: 'The page loads 19 script files.', fix: 'Remove plugins and trackers you no longer use.' },
