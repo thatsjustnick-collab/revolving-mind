@@ -2,6 +2,7 @@
 // Sends two branded emails through Resend (resend.com):
 //   1. A lead alert to the Revolving Mind Media team
 //   2. A confirmation to the person who filled out the form
+// The website grader form sends the full report instead of the confirmation.
 //
 // Environment variables (set in Netlify > Project configuration > Environment variables):
 //   RESEND_API_KEY   required. Your Resend API key.
@@ -9,6 +10,8 @@
 //                    Default: info@revolvingmindmedia.com
 //   FROM_EMAIL       optional. Default: Revolving Mind Media <hello@revolvingmindmedia.com>
 //   SEND_AUTOREPLY   optional. Set to "false" to stop the confirmation email to the sender.
+
+import { grade } from "../lib/grade.mjs";
 
 const SITE = "https://revolvingmindmedia.com";
 const LOGO = `${SITE}/email-logo.png`;
@@ -126,6 +129,7 @@ export function buildLeadAlert(d, createdAt) {
       ${row("Inquiry", type)}
       ${d.company ? row("Company", esc(d.company)) : ""}
       ${d.package ? row("Package", esc(d.package)) : ""}
+      ${d.preferred_day || d.preferred_time ? row("Call time", esc([d.preferred_day, d.preferred_time].filter(Boolean).join(", "))) : ""}
       ${row("Received", esc(received(createdAt)))}
     </table>
     ${label("Their message")}
@@ -140,7 +144,7 @@ export function buildLeadAlert(d, createdAt) {
       inner,
       footer: `Sent from the contact form on <a href="${SITE}" style="color:${C.muted};">revolvingmindmedia.com</a>`,
     }),
-    text: `New website inquiry\n\nName: ${d.name || ""}\nEmail: ${email}\nInquiry: ${d.inquiry_type || ""}\nCompany: ${d.company || ""}\nPackage: ${d.package || ""}\nReceived: ${received(createdAt)}\n\nMessage:\n${msg || "(none)"}\n\nAll submissions: ${NETLIFY_FORMS}`,
+    text: `New website inquiry\n\nName: ${d.name || ""}\nEmail: ${email}\nInquiry: ${d.inquiry_type || ""}\nCompany: ${d.company || ""}\nPackage: ${d.package || ""}\nCall time: ${[d.preferred_day, d.preferred_time].filter(Boolean).join(", ")}\nReceived: ${received(createdAt)}\n\nMessage:\n${msg || "(none)"}\n\nAll submissions: ${NETLIFY_FORMS}`,
   };
 }
 
@@ -196,6 +200,30 @@ export function buildAutoReply(d) {
   };
 }
 
+// 3. Website grader report
+export function buildReport(r) {
+  const tone = (n) => (n >= 80 ? "#1B7F4B" : n >= 55 ? "#B45309" : "#B42318");
+  const box = (n, t) => `<td align="center" style="padding:14px 6px;background:${C.soft};border-radius:10px;"><div style="font-size:26px;font-weight:800;color:${tone(n)};">${n}</div><div style="font-size:12px;color:${C.muted};">${t}</div></td>`;
+  const word = { pass: "Good", part: "Could be better", fail: "Needs work" };
+  const list = (cat, title) => `${label(title)}<table role="presentation" width="100%" cellpadding="0" cellspacing="0">${r.checks.filter((c) => c.cat === cat).map((c) => `
+    <tr><td style="padding:12px 0;border-bottom:1px solid ${C.line};font-size:14px;line-height:1.55;color:${C.body};"><b style="color:${C.ink};">${esc(c.name)}: ${word[c.status]}</b><br>${esc(c.detail)}${c.fix ? `<br><span style="color:${C.ink};">Fix: ${esc(c.fix)}</span>` : ""}</td></tr>`).join("")}</table>`;
+  const inner = `
+    ${eyebrow("Your website report")}
+    ${h1(`${esc(r.host)} scored <span style="color:${C.orange};">${r.overall} out of 100</span>.`)}
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="6"><tr>${box(r.cats.speed, "Speed signals")}${box(r.cats.seo, "Google search")}${box(r.cats.ai, "AI search")}</tr></table>
+    ${r.top.length ? `${label("Start with these")}${quote(r.top.map((t, i) => `${i + 1}. ${esc(t)}`).join("<br>"))}` : ""}
+    ${list("speed", "Speed signals")}${list("seo", "Google search")}${list("ai", "AI search readiness")}
+    ${button(SITE + "/contact?type=Website", "Talk through your report")}
+    <p style="margin:18px 0 0;font-size:13px;line-height:1.6;color:${C.muted};">This is an automated check of one page at one moment. It's general information, not a full audit, and a higher score doesn't guarantee rankings or results.</p>`;
+  const lines = r.checks.map((c) => `${c.name}: ${word[c.status]}. ${c.detail}${c.fix ? " Fix: " + c.fix : ""}`).join("\n");
+  return {
+    subject: `Your website report: ${r.host} scored ${r.overall}/100`,
+    html: frame({ preheader: `Speed ${r.cats.speed}, Google ${r.cats.seo}, AI search ${r.cats.ai}. Here's what to fix first.`, inner,
+      footer: `<strong style="color:${C.ink};">Revolving Mind Media</strong><br>Boutique marketing agency &middot; Dallas, Texas<br><br>You're receiving this because you asked for a report at <a href="${SITE}/website-grader" style="color:${C.muted};">revolvingmindmedia.com/website-grader</a>.` }),
+    text: `${r.host} scored ${r.overall}/100\nSpeed signals: ${r.cats.speed}\nGoogle search: ${r.cats.seo}\nAI search: ${r.cats.ai}\n\n${lines}\n\nTalk it through: ${SITE}/contact`,
+  };
+}
+
 async function sendEmail(key, body) {
   const r = await fetch("https://api.resend.com/emails", {
     method: "POST",
@@ -215,7 +243,7 @@ export default async (req) => {
   } catch {
     return new Response("Bad request", { status: 400 });
   }
-  if (!payload || payload.form_name !== "contact") return new Response("Ignored");
+  if (!payload || !["contact", "grader"].includes(payload.form_name)) return new Response("Ignored");
 
   const d = payload.data || {};
   if (d["bot-field"]) return new Response("Ignored");
@@ -228,6 +256,20 @@ export default async (req) => {
   const from = env("FROM_EMAIL") || "Revolving Mind Media <hello@revolvingmindmedia.com>";
   const team = (env("NOTIFY_TO") || "info@revolvingmindmedia.com").split(",").map((s) => s.trim()).filter(Boolean);
   const sender = String(d.email || "").trim();
+
+  if (payload.form_name === "grader") {
+    // The site is graded again here, so the email only ever contains our own results.
+    if (!validEmail(sender)) return new Response("Ignored");
+    let r;
+    try { r = await grade(d.website); } catch (e) { console.error(e); }
+    const note = buildLeadAlert({ name: r ? r.host : "A visitor", email: sender, inquiry_type: "Website",
+      message: r ? `Used the website grader on ${r.host}. Score: ${r.overall}/100 (speed ${r.cats.speed}, Google ${r.cats.seo}, AI search ${r.cats.ai}). Top fixes: ${r.top.join(", ") || "none"}.` : `Used the website grader on ${String(d.website || "").slice(0, 200)}, but the report could not be rebuilt. No report email was sent.` }, payload.created_at);
+    const out = [sendEmail(key, { from, to: team, subject: `Website grader lead: ${r ? `${r.host} (${r.overall}/100)` : sender}`, html: note.html, text: note.text, reply_to: sender })];
+    if (r) { const rep = buildReport(r); out.push(sendEmail(key, { from, to: [sender], subject: rep.subject, html: rep.html, text: rep.text, reply_to: team[0] })); }
+    const done = await Promise.allSettled(out);
+    done.forEach((x) => x.status === "rejected" && console.error(x.reason));
+    return new Response("Sent");
+  }
 
   const jobs = [];
   const alert = buildLeadAlert(d, payload.created_at);

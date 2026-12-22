@@ -21,9 +21,12 @@
   // Contact form: prefill from links like contact?type=Athlete&package=Growth%20Site
   var f = document.getElementById('f');
   if (!f) return;
+  var pd = document.getElementById('pd');
+  if (pd) { var d = new Date(); pd.min = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
   try {
     var q = new URLSearchParams(location.search);
-    var t = q.get('type'), pk = q.get('package');
+    var t = q.get('type'), pk = q.get('package'), nt = q.get('note');
+    if (nt && f.elements.message && !f.elements.message.value) f.elements.message.value = nt.slice(0, 900);
     if (t) f.querySelectorAll('input[name="inquiry_type"]').forEach(function(r){ if (r.value.toLowerCase() === t.toLowerCase()) r.checked = true; });
     if (pk) { var ps = document.getElementById('pk'); if (ps) { for (var i=0;i<ps.options.length;i++){ if (ps.options[i].value === pk) ps.selectedIndex = i; } } }
   } catch(e){}
@@ -38,6 +41,7 @@
     try{
       var r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()});
       if(!r.ok) throw 0;
+      if (window.rmmTrack) rmmTrack('generate_lead', { form: 'contact' });
       location.href = f.getAttribute('action');
     }catch(_){ msg.textContent="That didn't go through. Email us at info@revolvingmindmedia.com."; btn.disabled=false; }
   });

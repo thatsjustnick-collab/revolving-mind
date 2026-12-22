@@ -1,0 +1,166 @@
+# One page per service. `id` matches SERVICES in src/build.py, which supplies the price, turnaround and inclusions.
+# Writing rules: no em-dashes, no promised results, prices only through {price} and {eta}.
+- id: websites
+  slug: website-design
+  crumb: Website design
+  h1: Websites built around <em>how people decide.</em>
+  title: Website Design in Dallas, From $1,997 | Revolving Mind
+  description: Custom website design and development from a Dallas agency. Fixed prices from $1,997, launches from 2 weeks, with SEO, AI search, CRM, and booking built in.
+  keywords: website design Dallas, web design agency Dallas, small business website design, website development Dallas, custom website design
+  lede: Fast, mobile-first websites designed for your customers, connected to your business, and owned by you. Fixed price, written launch date.
+  problem: Most business websites are brochures. They list services, hide the price, and end in a form nobody checks. A visitor who is ready to buy can't tell what to do next, so they leave.
+  signs: ["You get visitors but few calls or forms", "The site is hard to use on a phone", "You can't update it without calling someone", "Leads from the site sit in an inbox"]
+  steps:
+    - [Map the decision, "We work out who visits, what they need to know, and what would make them reach out."]
+    - [Design and write, "You see real pages with real copy, on desktop and phone, and tell us what to change."]
+    - [Connect and launch, "Forms, booking, CRM, analytics, and search setup are tested before the site goes live."]
+  faq:
+    - ["How long does a website take?", "A Launch Site takes about 2 weeks, a Growth Site takes 3 to 4 weeks, and a Custom Build takes 6 to 8 weeks. The clock starts at kickoff, once we have your questionnaire and logins."]
+    - ["Do you write the copy?", "Copywriting is included with the Growth Site and Custom Build. For a Launch Site we shape and edit what you give us."]
+    - ["Can you redesign my existing site instead?", "Yes. If the current site is worth keeping, a UX Audit shows what to fix first. If it isn't, we'll say so before you spend money on it."]
+- id: ux
+  slug: ux-design
+  crumb: UX & UI design
+  h1: Design that makes the <em>next step obvious.</em>
+  title: UX Design Agency in Dallas | Revolving Mind Media
+  description: UX and UI design from a Dallas agency. Audits, user research, prototypes, and testing that show where visitors get stuck and what to fix first. From $1,497.
+  keywords: UX design agency Dallas, UI UX design Dallas, UX audit, usability testing, conversion rate optimization, website user experience
+  lede: We study how people really use your site or app, find where they get stuck, and design a clearer path. Then we test it.
+  problem: Traffic is expensive. When people arrive and leave without acting, buying more traffic makes the problem bigger. The answer is usually in the experience itself, in a confusing menu, a long form, or a page that never says what happens next.
+  signs: ["Plenty of traffic, not enough inquiries", "People start a form or checkout and stop", "Customers call to ask what the site should answer", "The team keeps debating design opinions"]
+  steps:
+    - [Watch and measure, "Heatmaps, analytics, and user testing show what people do, not what we assume."]
+    - [Rank the problems, "You get a prioritized list, with the fixes most likely to matter at the top."]
+    - [Prototype and test, "We design the new path, let people try it, and adjust before anything gets built."]
+  faq:
+    - ["What's the difference between UX and UI?", "UX, or user experience, is how something works and feels to use. UI, or user interface, is what it looks like on the screen. Good projects need both."]
+    - ["What do I get from a UX Audit?", "An expert review of your site or app, heatmaps, user testing, and a prioritized fix list you can hand to any developer."]
+    - ["Do I need a new website to improve UX?", "Often not. Many problems come down to wording, layout, forms, and navigation that can be fixed on the site you have."]
+- id: backend
+  slug: crm-automation
+  crumb: CRM & automation
+  h1: Stop losing leads <em>between systems.</em>
+  title: CRM Setup & Marketing Automation in Dallas | RMM
+  description: CRM setup, lead routing, and automated email and text follow-up from a Dallas agency. Connected to your website, phone, and calendar for $2,497 fixed.
+  keywords: CRM setup Dallas, marketing automation agency, CRM implementation small business, lead follow up automation, CRM consultant Dallas
+  lede: We connect your website, inbox, phone, and calendar to one system, so every lead gets an owner, a reply, and a next step.
+  problem: Leads rarely disappear in one dramatic moment. They slip away in small gaps, such as a voicemail nobody returned, a form that went to spam, or a quote with no follow-up. A connected system closes those gaps without adding work.
+  signs: ["Leads live in email, texts, and sticky notes", "Follow-up depends on someone remembering", "Nobody knows which marketing brings customers", "You pay for a CRM the team avoids"]
+  steps:
+    - [Trace every lead, "We map where inquiries come from today and where they get lost."]
+    - [Build the pipeline, "We set up the CRM, stages, routing, reminders, and follow-up messages around how you sell."]
+    - [Train the team, "A live session and a walkthrough video, so people use it."]
+  faq:
+    - ["Which CRM do you use?", "The one that fits your team, budget, and industry. We'll set up a new one or improve the one you already have."]
+    - ["Can you move our existing contacts?", "Yes. Migration is part of the build-out, including cleaning up duplicates and outdated records."]
+    - ["Will automated messages sound robotic?", "They shouldn't. We write them in your voice, keep them short, and hand off to a person as soon as someone replies."]
+- id: portals
+  slug: client-portals
+  crumb: Client portals & web apps
+  h1: One place for everything <em>your clients need.</em>
+  title: Client Portal Development in Dallas | Revolving Mind
+  description: Custom client portals and web apps from a Dallas agency. Secure logins, documents, invoices, messages, and project status on your domain. From $7,500.
+  keywords: client portal development, custom client portal, web app development Dallas, customer portal design, internal tools development
+  lede: Secure, branded portals and custom tools that replace email threads, shared folders, and "just checking in" calls.
+  problem: Clients ask where things stand because they can't see for themselves. Files sit in one place, invoices in another, and updates in somebody's inbox. A portal gives them the answer before they ask, and gives your team fewer interruptions.
+  signs: ["Clients email to ask for status", "Documents get lost in threads", "Invoices and approvals drag on", "Your team copies data between tools"]
+  steps:
+    - [Study the workflow, "We sit with your team and find the steps that repeat, stall, or go missing."]
+    - [Prototype it, "You click through a working model before we write the real code."]
+    - [Build and secure it, "Logins, permissions, payments, and notifications are built, tested, and launched with training."]
+  demo: true
+  faq:
+    - ["What can a client portal include?", "Common features are secure logins, documents and e-signatures, invoices and payments, messaging, scheduling, and project status. We start with what your clients ask for most."]
+    - ["Can it connect to the tools we use?", "Usually, yes. If your tools offer an API, which is a standard way for software to share data, we can connect them."]
+    - ["How long does a portal take to build?", "Most client portals take 6 to 10 weeks. Custom web apps take 8 to 14 weeks."]
+- id: ai
+  slug: ai-assistants
+  crumb: AI assistants
+  h1: Answer every question, <em>day or night.</em>
+  title: AI Assistants & Receptionists in Dallas | RMM
+  description: AI chat assistants and phone receptionists set up by a Dallas agency. They answer, qualify, and book, then hand off to your team. $1,497 plus $197/mo.
+  keywords: AI receptionist Dallas, AI chatbot for business, AI marketing agency Dallas, AI phone answering service, AI assistant for small business
+  lede: A trained assistant for your website and phone that answers common questions, qualifies leads, books appointments, and knows when to get a person.
+  problem: People reach out when it suits them, which is often at night, on a weekend, or while your team is with another customer. If nobody answers, many simply try the next name on the list.
+  signs: ["Calls go to voicemail during busy hours", "Your team answers the same questions daily", "Leads arrive after closing time", "Competitors reply first"]
+  steps:
+    - [Teach it your business, "We load your services, prices, policies, and the questions customers ask."]
+    - [Set the limits, "You decide what it can answer, what it can't, and when it hands off to a person."]
+    - [Launch and tune, "We review conversations every month and improve the answers."]
+  chat: true
+  faq:
+    - ["Can I try one?", "Yes. The assistant in the corner of this site is one of ours. Ask it about prices, timelines, or which package fits."]
+    - ["What happens when it doesn't know the answer?", "It says so and offers to connect the visitor with your team by text, email, or a booked call."]
+    - ["Does AI search optimization cost extra?", "It's part of the Growth plan, and AI search setup is included with every website we build."]
+- id: strategy
+  slug: digital-strategy
+  crumb: Digital strategy
+  h1: A plan for turning strangers <em>into customers.</em>
+  title: Digital Marketing Strategy in Dallas | Revolving Mind
+  description: Customer journey mapping and digital marketing strategy from a Dallas agency. Audit, journey map, and 90-day plan for $997, credited toward any build.
+  keywords: digital marketing strategy Dallas, customer journey mapping, marketing strategy agency, marketing audit, marketing plan small business
+  lede: We map how people find you, choose you, and come back, then show you where the journey leaks and what to fix first.
+  problem: Marketing often gets bought in pieces, with a website here, ads there, and a logo from three years ago. Each piece can be fine and still not work together. Strategy is deciding what matters, in what order, before spending more.
+  signs: ["You're spending on marketing without a clear plan", "Every vendor recommends their own service", "You can't say what's working", "Growth has stalled and you're not sure why"]
+  steps:
+    - [Audit what exists, "Your website, ads, search presence, reviews, and follow-up, looked at the way a customer sees them."]
+    - [Map the journey, "Every step from first hearing about you to recommending you, with the weak points marked."]
+    - [Set the 90-day plan, "What to do, in what order, what it costs, and how you'll know it worked."]
+  faq:
+    - ["What is the Customer Journey Roadmap?", "A fixed-price audit, journey map, and 90-day plan for $997, delivered in 1 to 2 weeks. The full amount is credited toward any build within 60 days."]
+    - ["Do I have to hire you to carry out the plan?", "No. The plan is yours to keep and use with any team."]
+    - ["Who is this for?", "Owners who know their marketing should be working harder and want a clear order of operations before spending more."]
+- id: growth
+  slug: seo-ads-social
+  crumb: Ads, SEO & social
+  h1: Get found, get chosen, <em>keep growing.</em>
+  title: SEO, Google Ads & Social in Dallas | Revolving Mind
+  description: Monthly SEO, Google and Meta ads, social, email, and review management from a Dallas agency, reported in plain English. Growth plans from $1,497/mo.
+  keywords: SEO agency Dallas, Google Ads management Dallas, social media management Dallas, local SEO Dallas, digital marketing agency Dallas
+  lede: Ongoing search, ads, social, email, and review management with one team, one monthly report, and no jargon.
+  problem: Search, ads, and social are often run by three vendors with three reports and no shared goal. You end up as the project manager. One team looking at the whole picture can move effort to whatever is working that month.
+  signs: ["You're hard to find on Google or in AI answers", "You pay for ads and can't see what they return", "Social posting stops when you get busy", "Reports are full of numbers and short on answers"]
+  steps:
+    - [Fix the foundation, "Tracking, Google Business Profile, site health, and reviews come before spending on ads."]
+    - [Run and adjust, "Content, ads, and posts go out on schedule, and effort shifts to what the data supports."]
+    - [Report plainly, "A monthly summary of what happened, what we changed, and what's next."]
+  faq:
+    - ["Is ad spend included in the price?", "No. You pay Google and Meta directly and we never mark it up. The Full Engine plan covers management of up to $10,000 a month in ad spend."]
+    - ["How soon does SEO work?", "It usually takes months, not weeks, and nobody can guarantee rankings. We report progress monthly so you can see the direction early."]
+    - ["Is there a long contract?", "Monthly plans have a 3-month minimum, then run month to month with 30 days' notice to cancel."]
+- id: brand
+  slug: brand-design
+  crumb: Brand identity
+  h1: Look like the business <em>you've become.</em>
+  title: Brand Identity & Logo Design in Dallas | RMM
+  description: Brand strategy, logo design, color, type, and guidelines from a Dallas agency. A complete identity for web, social, and print, $2,497 in 2 to 3 weeks.
+  keywords: branding agency Dallas, logo design Dallas, brand identity design, rebranding agency, brand guidelines
+  lede: Positioning, logo, color, type, and guidelines that make every website, post, sign, and proposal look like it came from the same company.
+  problem: People judge quickly. If the logo, website, and business card all look like different companies, customers notice even when they can't say why. A clear identity removes that doubt and makes every future piece faster to produce.
+  signs: ["Your logo looks dated next to competitors", "Every piece looks slightly different", "You've outgrown the look you started with", "New hires don't know which logo to use"]
+  steps:
+    - [Find the position, "Who you serve, what makes you different, and how you want to be described."]
+    - [Design the system, "Logo suite, colors, type, and templates, shown on real things you'll use."]
+    - [Hand it over, "Every file format, plus guidelines simple enough that people follow them."]
+  faq:
+    - ["What files do I get?", "Your logo suite in formats for web, print, and signage, plus your color palette, typography, brand guidelines, and social templates."]
+    - ["Can you refresh a logo instead of replacing it?", "Yes. If people already recognize your mark, an update is often smarter than starting over."]
+    - ["Do you help choose a name?", "Naming can be part of a strategy project. Before you commit to a name, an attorney should check that it's available to use."]
+- id: print
+  slug: print-design
+  crumb: Print & collateral
+  h1: Print that matches <em>the rest of you.</em>
+  title: Print Design & Business Cards in Dallas | RMM
+  description: Business cards, brochures, signage, and event materials designed and printed by a Dallas agency, matched to your brand. From $197, ready in 3 to 5 days.
+  keywords: print design Dallas, business card design Dallas, brochure design, signage design Dallas, event materials, marketing collateral
+  lede: Cards, brochures, signs, and event materials designed in-house, matched to your brand, and delivered printed.
+  problem: A brochure is often designed in a hurry, by a different person, from an old logo file. It ends up as the one thing a customer holds in their hand. Print deserves the same care as the website, because it's usually there when you're face to face.
+  signs: ["Your cards don't match your website", "You have an event coming up", "Printers keep asking for better files", "The team makes its own flyers"]
+  steps:
+    - [Choose the piece, "What it needs to do, where people will see it, and what they should do next."]
+    - [Design to your brand, "You review a proof with real sizes, paper, and finish."]
+    - [Print and deliver, "We send press-ready files, check the result, and deliver the finished pieces."]
+  faq:
+    - ["How fast can you turn print around?", "Most pieces take 3 to 5 business days. Tell us your event date and we'll confirm before you commit."]
+    - ["Is printing included?", "Pieces are designed and delivered printed. The final price depends on quantity, size, and paper, and is set in writing first."]
+    - ["Can print send people to my website?", "Yes. A QR code can open a specific page, and visits from it can be tracked separately."]

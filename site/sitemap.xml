@@ -2,17 +2,17 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://revolvingmindmedia.com/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://revolvingmindmedia.com/services</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://revolvingmindmedia.com/pricing</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
@@ -31,23 +31,83 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://revolvingmindmedia.com/website-design</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://revolvingmindmedia.com/ux-design</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://revolvingmindmedia.com/crm-automation</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://revolvingmindmedia.com/client-portals</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://revolvingmindmedia.com/ai-assistants</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://revolvingmindmedia.com/digital-strategy</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://revolvingmindmedia.com/seo-ads-social</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://revolvingmindmedia.com/brand-design</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://revolvingmindmedia.com/print-design</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://revolvingmindmedia.com/plan-builder</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://revolvingmindmedia.com/website-grader</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://revolvingmindmedia.com/client-portal-demo</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://revolvingmindmedia.com/blog/</loc>
     <lastmod>2026-12-22</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://revolvingmindmedia.com/contact</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://revolvingmindmedia.com/terms</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <priority>0.2</priority>
   </url>
   <url>
     <loc>https://revolvingmindmedia.com/privacy</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <priority>0.2</priority>
   </url>
   <url>

@@ -1,0 +1,4 @@
+# Site switches. Change a value here, rebuild, and push.
+booking_url: ""     # Calendly or Google Calendar appointment page link. Empty = visitors request a day and time in the form.
+ga4_id: ""          # Google Analytics 4 measurement ID, like G-XXXXXXX. Empty = no analytics and no analytics cookies.
+chat: true          # The site assistant in the corner of every page.
