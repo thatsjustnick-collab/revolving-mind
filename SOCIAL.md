@@ -26,6 +26,16 @@ Every slide needs `alt`. Optional: `color` (navy, paper, orange, blue) and `seco
 
 `art` is an inline SVG about 900 by 600, drawn from simple solid shapes in navy #0A1530, #16295A, orange #F26A21, blue #2F5BFF, white, and #B9C5E3. Keep everything inside the viewBox. Give a group `class="ring"` to make it shake in the Reel.
 
+## Sound
+
+Needs numpy (`pip install numpy --break-system-packages` if it is missing) and ffmpeg.
+
+Every Reel gets original music and effects from `tools/sound.py`. Nothing is sampled, so there is nothing to license. Scenes change on the beat.
+
+- `music:` at the top of the file: `bright`, `cool`, `warm`, or `pulse`. Use a different one from last week.
+- `sound:` on the hook: `ring` (phone), `paper` (notes slapping down), `powerdown` (a machine dying), `typing` (keys, then a reply), `knock`, `ding`, or `none`. If none fits the scene, add a new one to `hook()` in `tools/sound.py`.
+- The Reel must still make sense with the sound off, since many people watch that way.
+
 ## Check before sending
 
 Open every slide, the Story, and at least one Reel frame per scene. Look for overlaps, cut-off text, and anything that looks odd. The script stops if text doesn't fit.

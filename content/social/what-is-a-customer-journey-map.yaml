@@ -1,8 +1,10 @@
 name: What is a customer journey map?
 story_line: "One broken AC. One very hot homeowner. Can you spot where they give up?"
+music: warm
 reel: [1, 2, 3, 4, 5]
 slides:
   - kind: hook
+    sound: powerdown
     color: paper
     title: "The AC dies in July. *Watch what happens next.*"
     alt: Illustration of a broken air conditioner beside a blazing 97-degree sun.

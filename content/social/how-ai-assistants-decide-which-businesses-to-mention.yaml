@@ -1,8 +1,10 @@
 name: How AI assistants decide which businesses to mention
 story_line: "Where do those three names come from?"
+music: pulse
 reel: [1, 2, 3, 4, 5]
 slides:
   - kind: hook
+    sound: typing
     color: blue
     title: "You asked AI for a plumber. It named three."
     alt: Illustration of an AI search box with a question and three short answers, with other businesses faded below.

@@ -1,8 +1,10 @@
 name: How AI receptionists work
 story_line: "What happens next with an AI receptionist, step by step."
+music: cool
 reel: [1, 2, 3, 4, 5, 6]
 slides:
   - kind: hook
+    sound: ring
     color: navy
     title: "It's 6:40 on Friday. *Nobody picks up.*"
     alt: Illustration of a ringing phone with an incoming call at 6:40 PM.

@@ -11,10 +11,13 @@ import base64, html, json, re, subprocess, sys
 from pathlib import Path
 import yaml
 from playwright.sync_api import sync_playwright
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import sound
 
 ROOT = Path(__file__).resolve().parent.parent
 F = ROOT / "src/brand/fonts"
 b64 = lambda p: base64.b64encode(p.read_bytes()).decode()
+STEP = {"chat": .62, "list": .34, "compare": .4}  # seconds between items appearing in the Reel
 MARK = "data:image/svg+xml;base64," + b64(ROOT / "src/brand/svg/rmm-mark.svg")
 LOGO = {k: "data:image/svg+xml;base64," + b64(ROOT / f"src/brand/svg/{n}.svg") for k, n in (("light", "rmm-logo-white"), ("dark", "rmm-logo"))}
 FACE = "".join(f"@font-face{{font-family:{n};font-weight:{w};src:url(data:font/woff2;base64,{b64(F / f)}) format('woff2')}}" for n, w, f in [
@@ -98,7 +101,7 @@ def slide(s, i, n, mode):
     if bg in ("#F26A21", "#2F5BFF"): lg = f'<div class="logo" style="font:700 34px/50px Sora;letter-spacing:.01em">REVOLVING MIND MEDIA</div>'
     else: lg = f'<img class="logo" src="{logo}" alt="">'
     big = {"hook": 108, "end": 92, "say": 104}.get(s["kind"], 78)
-    return f'<section class="s" id="s{i}" style="--bg:{bg};--fg:{fg};--soft:{soft};--ac:{ac};--ln:{ln};--pan:{pan};--btn:{"#0A1530" if ln == "#F26A21" else bg};--top:{top}px;--bot:{bot}px;--tb:{tb}px;--h:{big}px">{lg}<div class="box">{body(s, mode != "feed")}</div>{track(i, n, i == n - 1)}</section>'
+    return f'<section class="s" id="s{i}" data-step="{STEP.get(s["kind"], .16)}" style="--bg:{bg};--fg:{fg};--soft:{soft};--ac:{ac};--ln:{ln};--pan:{pan};--btn:{"#0A1530" if ln == "#F26A21" else bg};--top:{top}px;--bot:{bot}px;--tb:{tb}px;--h:{big}px">{lg}<div class="box">{body(s, mode != "feed")}</div>{track(i, n, i == n - 1)}</section>'
 
 JS = """
 const E=x=>1-Math.pow(1-Math.max(0,Math.min(1,x)),4);
@@ -106,7 +109,7 @@ function fit(s){const b=s.querySelector('.box');let k=1;const over=()=>{const r=
  const art=s.querySelector('.art');const tight=()=>over()||(art&&art.clientHeight<330);
  while(tight()&&k>.62){k-=.03;s.style.setProperty('--k',k);s.querySelectorAll('.sub').forEach(e=>e.style.removeProperty('--k'))}
  const o=[];if(over())o.push('text does not fit');if(art&&art.clientHeight<330)o.push('no room for the picture');return o}
-function at(s,t,dur){const a=[...s.querySelectorAll('.a')];a.forEach((e,i)=>{const o=+(e.dataset.o??i),p=E((t-.12-o*.16)/.55);e.style.opacity=p;const y=(1-p)*70;e.style.transform=e.tagName==='g'?'translate(0px,'+y*.5+'px)':'translateY('+y+'px)'});
+function at(s,t,dur){const st=+s.dataset.step,a=[...s.querySelectorAll('.a')];a.forEach((e,i)=>{const o=+(e.dataset.o??i),p=E((t-.12-o*st)/.55);e.style.opacity=p;const y=(1-p)*70;e.style.transform=e.tagName==='g'?'translate(0px,'+y*.5+'px)':'translateY('+y+'px)'});
  s.querySelectorAll('[data-count]').forEach(e=>{const m=e.dataset.count.match(/^([^0-9]*)([0-9.]+)(.*)$/);if(!m)return;const h=e.closest('.a'),i=a.indexOf(h),p=E((t-.15-i*.16)/.95),d=(m[2].split('.')[1]||'').length;e.textContent=m[1]+(+m[2]*p).toFixed(d)+m[3]});
  s.querySelectorAll('[data-w]').forEach(e=>{const i=a.indexOf(e.closest('.a'));e.style.width=e.dataset.w*E((t-.2-i*.16)/.9)+'%'});
  s.querySelectorAll('.draw').forEach(e=>{e.style.strokeDasharray='1 1';e.style.strokeDashoffset=1-E((t-.1)/1.5)});
@@ -115,6 +118,12 @@ function at(s,t,dur){const a=[...s.querySelectorAll('.a')];a.forEach((e,i)=>{con
  s.querySelectorAll('.ring').forEach(e=>{e.style.transformBox='fill-box';e.style.transformOrigin='center';e.style.transform='rotate('+(t<2?Math.sin(t*34)*7*Math.max(0,1-t/2):0)+'deg)'})}
 """
 page_html = lambda inner, h: f'<!doctype html><meta charset="utf-8"><style>{CSS} body{{width:1080px;height:{h}px;position:relative;overflow:hidden}}</style>{inner}<script>{JS}</script>'
+
+def level(wav):
+    """One fixed gain to about -14 LUFS plus a peak limiter, so the quiet opening and the drop keep their contrast."""
+    o = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", str(wav), "-af", "ebur128", "-f", "null", "-"], capture_output=True, text=True).stderr
+    lufs = float(re.findall(r"I:\s+(-?[\d.]+) LUFS", o)[-1])
+    return f"volume={-14 - lufs:.2f}dB,aresample=176400,alimiter=limit=0.8:attack=3:release=60:level=false,aresample=44100"
 
 def main():
     slug, out = sys.argv[1], Path(sys.argv[2]); out.mkdir(parents=True, exist_ok=True)
@@ -137,17 +146,25 @@ def main():
         if "--no-reel" not in sys.argv and not bad:
             order = d.get("reel") or list(range(1, n + 1)); R = [S[i - 1] for i in order]
             dur = [float(s.get("seconds") or {"hook": 3.0, "end": 3.0, "number": 3.4, "say": 3.2}.get(s["kind"], 4.4)) for s in R]
+            mood = d.get("music", "bright"); half = 120 / sound.MOODS[mood][0]  # scenes change on the beat
+            dur = [max(1, round(x / half)) * half for x in dur]
             pg.set_content(page_html("".join(slide(s, i, len(R), "reel") for i, s in enumerate(R)), 1920)); pg.evaluate("document.fonts.ready")
             bad += [f"reel scene {i+1}: {m}" for i in range(len(R)) for m in pg.evaluate(f"fit(document.getElementById('s{i}'))")]
-            v = out / f"{slug}-reel.mp4"; fps = 30
-            ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "image2pipe", "-c:v", "mjpeg", "-r", str(fps), "-i", "-", "-f", "lavfi", "-i", "anullsrc=r=44100:cl=stereo", "-shortest", "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p", "-c:a", "aac", "-movflags", "+faststart", str(v)], stdin=subprocess.PIPE)
+            v = out / f"{slug}-reel.mp4"; fps = 30; wav = out / ".sound.wav"; sc = []; at0 = 0
+            frames = [round(sum(dur[:i + 1]) * fps) - round(sum(dur[:i]) * fps) for i in range(len(dur))]
+            for i, (s, du) in enumerate(zip(R, dur)):
+                items = {"chat": "lines", "list": "items", "compare": "columns", "journey": "points", "bars": "rows"}.get(s["kind"]); st = STEP.get(s["kind"], .16)
+                ev = [.15 + st] if s["kind"] == "number" else [.15 + st] if s["kind"] == "bars" else [.14 + st * (k + 1) for k in range(len(s[items]))] if items else []
+                sc.append({"kind": s["kind"], "start": at0, "dur": du, "events": ev, "sound": s.get("sound", "ding" if i == 0 else "")}); at0 += du
+            sound.make(wav, sc, mood)
+            ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "image2pipe", "-c:v", "mjpeg", "-r", str(fps), "-i", "-", "-i", str(wav), "-af", level(wav), "-ar", "44100", "-shortest", "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", str(v)], stdin=subprocess.PIPE)
             for i, du in enumerate(dur):
                 pg.evaluate("i=>document.querySelectorAll('.s').forEach((e,j)=>{e.style.display=j===i||j===i-1?'block':'none';e.style.zIndex=j})", i)
-                for q in range(round(du * fps)):
+                for q in range(frames[i]):
                     t = q / fps
                     pg.evaluate("([i,t,d])=>{const s=document.getElementById('s'+i);at(s,t,d);s.style.clipPath=i?'inset(0 0 0 '+100*(1-E(t/.45))+'%)':'none';if(i&&t>.5)document.getElementById('s'+(i-1)).style.display='none'}", [i, t, du])
                     ff.stdin.write(pg.screenshot(type="jpeg", quality=92))
-            ff.stdin.close(); ff.wait()
+            ff.stdin.close(); ff.wait(); wav.unlink()
             subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", "2.2", "-i", str(v), "-frames:v", "1", str(out / f"{slug}-reel-cover.jpg")], check=True)
         b.close()
     c = d["captions"]; alt = "\n".join(f"{i+1}. {s['alt']}" for i, s in enumerate(S))

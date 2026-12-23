@@ -1,8 +1,10 @@
 name: What a CRM actually does
 story_line: "Four notes. Zero answers. One very annoyed customer."
+music: bright
 reel: [1, 2, 4, 3, 5, 6]
 slides:
   - kind: hook
+    sound: paper
     color: orange
     title: "Your CRM right now:"
     alt: Illustration of four overlapping sticky notes with scribbled customer reminders.
