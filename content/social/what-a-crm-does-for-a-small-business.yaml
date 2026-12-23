@@ -1,5 +1,5 @@
 name: "What a CRM actually does"
-story_line: "Four notes. Zero answers. One very annoyed customer."
+story_line: "Fourteen notes. Zero answers. One very annoyed customer."
 music: bright
 slides:
   - title: "Your CRM right now."
@@ -28,6 +28,7 @@ slides:
     alt: "A filing cabinet with four drawers labeled: Who are they? What's happened? What's open now? What's next?"
   - title: "The hard part isn't the software. It's the habit."
     sub: "A shared record only works when everybody uses it."
+    hits: [0.65, 0.95]
     seconds: 3.8
     alt: "An orange toothbrush standing in a glass next to a tube of toothpaste."
   - title: "Where does your team keep customer notes?"

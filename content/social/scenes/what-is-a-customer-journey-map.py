@@ -1,12 +1,14 @@
 from set3d import *
 WORLD = "orchid"
-MOVE = {1: 99, 2: 4.4, 3: 2.0, 4: 1.4, 5: 1.6}
+MOVE = {1: 99, 2: 99, 3: 2.0, 4: 1.4, 5: 1.6}
 
 def k1(t): return 0 if t is None else round(t * 15) % 12  # dripping repeats every .8 seconds
 
 def bucket(m, loc, s=1):
     g = group(loc, scale=s); lathe([(0, 0), (.6, 0), (.63, .03), (.86, 1.15), (.92, 1.17), (.92, 1.23), (.82, 1.23), (.58, .08), (0, .08)], m, parent=g)
     tube([(-.88, 0, 1.1), (-.8, -.7, .85), (0, -1.02, .74), (.8, -.7, .85), (.88, 0, 1.1)], .025, chrome(), parent=g); lathe([(0, .95), (.8, .95)], mat("#BFE0E8", .03, coat=1), parent=g); return g
+
+def k2(t): return 45 if t is None else min(round(t * 15), 62)  # the ride ends at the top and stays there
 
 def s1(t=None):
     studio(WORLD, 5.7, 2.25)

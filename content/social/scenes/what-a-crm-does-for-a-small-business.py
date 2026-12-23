@@ -22,7 +22,7 @@ def s2(t=None):
     W = ["Call\nDana??", "which\nMike?", "ask Sam", "URGENT", "Tues?", "555-01..?", "with\nwho", "or Thurs", "she called\ntwice", "follow\nup!!", "Sam's\nout"]; R = random.Random(4)
     for i in range(34):
         lay = i // 9; a = R.uniform(0, 6.28); q = R.uniform(.1, 1) * (1.05 - .24 * lay); d = drop(t, .05 + .035 * i)
-        if d < 50: note(W[i % 11], (-1.5 + q * math.cos(a), -.5 + .75 * q * math.sin(a), .12 + .3 * lay + R.uniform(0, .12) + d), (R.uniform(-75, -35), R.uniform(-22, 22), R.uniform(-40, 40)), .82, CREAM, .2, .23)
+        if d < 50: note(W[i % 11] if i in (1, 5, 12, 22, 33) else "", (-1.5 + q * math.cos(a), -.5 + .75 * q * math.sin(a), .12 + .3 * lay + R.uniform(0, .12) + d), (R.uniform(-75, -35), R.uniform(-22, 22), R.uniform(-40, 40)), .82, CREAM, .2, .23)
     p = ease(1 if t is None else (t - 1.3) / .45)
     if p > 0:
         g = group((1.3 + (1 - p) * 4, -.3, 0), (0, 0, -7)); box((2.5, .75, .2), gloss(INK), (0, 0, .1), r=.06, parent=g)
@@ -53,9 +53,9 @@ def s4(t=None):
 
 def s5(t=None):
     studio(WORLD, 5.2, 2.05)
-    a = 0 if t is None else 5 * math.sin(t * 9) * max(0, 1 - t / 1.6)
+    d = drop(t, .35, 1.6, .3); a = 0 if t is None or t < .65 else 6 * math.sin((t - .65) * 14) * max(0, 1 - (t - .65) / .9)
     lathe([(0, 0), (.72, 0), (.78, .05), (.86, 1.75), (.8, 1.75), (.72, .16), (0, .16)], glass(), (-.7, 0, 0))
-    g = group((-.28, 0, .2), (0, -17 + a, 0)); box((.17, .13, 2.75), gloss(ORANGE), (0, 0, 1.38), r=.06, parent=g); box((.23, .12, .72), gloss(ORANGE), (0, 0, 2.85), r=.06, parent=g)
+    g = group((-.28, 0, .2 + d), (0, -17 + a, 0)); box((.17, .13, 2.75), gloss(ORANGE), (0, 0, 1.38), r=.06, parent=g); box((.23, .12, .72), gloss(ORANGE), (0, 0, 2.85), r=.06, parent=g)
     for i in range(7):
         for j in range(2): cyl(.034, .24, mat(WHITE, .6), (-.1, -.03 + .06 * j, 2.6 + i * .082), (0, -90, 0), .01, g)
     tubepack(gloss(WHITE), gloss(INK), (.75, -.75, .27), (0, 0, 16), .85)

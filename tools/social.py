@@ -5,7 +5,7 @@
   python3 tools/social.py <slug> <out-folder> --no-reel  # finished stills: carousel, LinkedIn PDF, Story, captions (6 to 8 minutes)
   python3 tools/social.py <slug> <out-folder>            # everything, including the Reel with sound (add 10 to 15 minutes)
 
-Needs: pip install bpy numpy opencv-python-headless pyyaml pillow, plus Playwright and ffmpeg.
+Needs: pip install bpy soundfile numpy opencv-python-headless pyyaml pillow, plus Playwright and ffmpeg.
 Words come from content/social/<slug>.yaml, pictures from content/social/scenes/<slug>.py. See SOCIAL.md.
 Finished pictures are kept in <out-folder>/.work, so running again only redoes what changed. Exits 1 if words don't fit.
 """
@@ -27,7 +27,7 @@ CSS = FACE + """*{box-sizing:border-box;margin:0}html,body{background:transparen
 
 def words_html(s, mode, dark, last_line=None):
     c, o = ("#F9F1E6", "rmm-logo-white") if dark else ("#191614", "rmm-logo"); svg = re.sub("#0A1530", "#191614", (ROOT / f"src/brand/svg/{o}.svg").read_text(), flags=re.I)
-    top, bot = {"feed": (74, 58), "story": (270, 330), "reel": (262, 420)}[mode]; r = last_line if last_line is not None else f"Source: {s['source']}" if s.get("source") else s.get("corner", "")
+    top, bot = {"feed": (74, 58), "story": (270, 330), "reel": (262, 335)}[mode]; r = last_line if last_line is not None else f"Source: {s['source']}" if s.get("source") else s.get("corner", "")
     e = lambda x: html.escape(str(x or ""), quote=False)
     return f'<!doctype html><meta charset="utf-8"><style>{CSS} body{{--c:{c};--top:{top}px;--bot:{bot}px;--h:{s.get("size", 92)}px;height:{FEED if mode == "feed" else TALL}px}}</style><div class="t"><h1>{e(s["title"])}</h1>{"<p>" + e(s["sub"]) + "</p>" if s.get("sub") else ""}</div><div class="f"><img src="data:image/svg+xml;base64,{base64.b64encode(svg.encode()).decode()}"><span>{e(r)}</span></div>'
 
@@ -85,25 +85,33 @@ def main():
         if "--no-reel" not in sys.argv and not bad:
             mood = d.get("music", "bright"); half = 120 / sound.MOODS[mood][0]  # scenes change on the beat
             dur = [max(1, round(float(s.get("seconds", 3.4)) / half)) * half for s in S]; marks = [round(sum(dur[:i]) * FPS) for i in range(n + 1)]
-            LY = [lay(s, "reel", lim(s)) for s in S]; wav = work / "sound.wav"
+            LY = [lay(s, "reel", lim(s), "" if s.get("corner") == "Swipe" else None) for s in S]; wav = work / "sound.wav"
             sound.make(wav, [{"kind": {"count": "bars", "chat": "chat"}.get(s.get("fx"), "list"), "start": sum(dur[:i]), "dur": dur[i], "events": s.get("hits", []) if i else [], "sound": s.get("sound", "")} for i, s in enumerate(S)], mood)
             for i in range(n):  # film every pose first, so a stopped run can pick up where it left off
                 for q in range(marks[i + 1] - marks[i]): picture(i + 1, int(q / 2) / 15, "band")
                 print(f"filmed scene {i+1} of {n}", flush=True)
             v = out / f"{slug}-reel.mp4"; y0, y1 = round(BAND[0] * TALL), round(BAND[1] * TALL)
             ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{TALL}", "-r", str(FPS), "-i", "-", "-i", str(wav), "-af", level(wav), "-ar", "44100", "-shortest", "-c:v", "libx264", "-preset", "fast", "-crf", "18", "-pix_fmt", "yuv420p", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-vf", "scale=out_color_matrix=bt709", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", str(v)], stdin=subprocess.PIPE)
-            mem = {}
+            mem = {}; soft = np.ones((y1 - y0, W), np.float32); soft[:110] = np.linspace(0, 1, 110, dtype=np.float32)[:, None]; soft[-90:] = np.linspace(1, 0, 90, dtype=np.float32)[:, None]
+            def shot(i, q):
+                """Frame q of scene i without words: the filmed pose on the finished picture, with a slow camera move (in, then out)."""
+                f = picture(i + 1, int(q / 2) / 15, "band"); N = marks[i + 1] - marks[i]
+                if (i, f) not in mem:
+                    if len(mem) > 14: mem.clear()
+                    im = base[i].copy()
+                    if f: im[y0:y1] = cv2.blendLinear(cv2.resize(cv2.imread(str(f)), (W, y1 - y0), interpolation=cv2.INTER_CUBIC), im[y0:y1].copy(), soft, 1 - soft)
+                    mem[(i, f)] = im
+                u = min(1, q / N); z = 1 + .045 * (u if i % 2 == 0 else 1 - u); return cv2.warpAffine(mem[(i, f)], np.float32([[z, 0, W / 2 * (1 - z)], [0, z, 1150 * (1 - z)]]), (W, TALL), flags=cv2.INTER_LINEAR)
+            PAN = 9
             for i in range(n):
-                N = marks[i + 1] - marks[i]
-                for q in range(N):
-                    f = picture(i + 1, int(q / 2) / 15, "band")
-                    if f not in mem:
-                        if len(mem) > 14: mem.clear()
-                        im = base[i].copy()
-                        if f: im[y0:y1] = cv2.resize(cv2.imread(str(f)), (W, y1 - y0), interpolation=cv2.INTER_CUBIC)
-                        mem[f] = im
-                    z = 1 + .045 * q / N; A = np.float32([[z, 0, W / 2 * (1 - z)], [0, z, 1150 * (1 - z)]]); fr = cv2.warpAffine(mem[f], A, (W, TALL), flags=cv2.INTER_LINEAR)
-                    e = 1 if i == 0 else 1 - (1 - min(1, (q + 1) / 9)) ** 3; fr = over(fr, LY[i], e, int(46 * (1 - e))); ff.stdin.write(cv2.cvtColor(fr, cv2.COLOR_BGR2RGB).tobytes())
+                for q in range(marks[i + 1] - marks[i]):
+                    fr = shot(i, q)
+                    if i and q < PAN:  # the camera whips sideways to the next set
+                        x = lambda k: 1 - (1 - k / PAN) ** 3; a, v2 = x(q + 1), x(q + 1) - x(q); off = int(W * a); wide = np.hstack([shot(i - 1, marks[i] - marks[i - 1] - 1), fr])
+                        fr = cv2.blur(wide, (max(1, int(W * v2 * .5)), 1))[:, off:off + W].copy()
+                    e = 1 if i == 0 else 1 - (1 - max(0, min(1, (q - 3) / 8))) ** 3
+                    if e > 0: fr = over(fr, LY[i], e, int(46 * (1 - e)))
+                    ff.stdin.write(cv2.cvtColor(fr, cv2.COLOR_BGR2RGB).tobytes())
             ff.stdin.close(); ff.wait()
         b.close()
     c = d["captions"]; alt = "\n".join(f"{i+1}. {s['alt']}" for i, s in enumerate(S))

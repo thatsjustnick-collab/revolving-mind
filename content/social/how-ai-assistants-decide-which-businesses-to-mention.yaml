@@ -19,6 +19,7 @@ slides:
     hits: [0.15]
     alt: "Three pipes as a bar chart. Business websites 42 percent, Google Business Profile 28.6 percent, Yelp 9.5 percent."
   - title: "ChatGPT names about four businesses per answer."
+    size: 78
     sub: "Google's AI Overviews name 2.5, on average."
     source: "BrightLocal, 2026"
     seconds: 4.2
