@@ -1,0 +1,94 @@
+name: How AI receptionists work
+story_line: "What happens next with an AI receptionist, step by step."
+reel: [1, 2, 3, 4, 5, 6]
+slides:
+  - kind: hook
+    color: navy
+    title: "It's 6:40 on Friday. *Nobody picks up.*"
+    alt: Illustration of a ringing phone with an incoming call at 6:40 PM.
+    sub: "A look at what AI receptionists do in that moment."
+    art: >
+      <svg viewBox="0 0 900 600"><g class="ring"><rect x="300" y="0" width="300" height="600" rx="54" fill="#16295A" stroke="#fff" stroke-width="10"/><rect x="400" y="24" width="100" height="22" rx="11" fill="#fff"/><text x="450" y="160" text-anchor="middle" font-family="Sora" font-weight="700" font-size="84" fill="#fff">6:40</text><rect x="326" y="220" width="248" height="104" rx="24" fill="#F26A21"/><text x="450" y="264" text-anchor="middle" font-family="Jak" font-weight="800" font-size="30" fill="#0A1530">Incoming call</text><text x="450" y="302" text-anchor="middle" font-family="Jak" font-weight="600" font-size="25" fill="#0A1530">New customer</text><circle cx="380" cy="470" r="50" fill="#fff"/><circle cx="520" cy="470" r="50" fill="#F26A21"/></g><path d="M230 170 q-60 130 0 260 M160 120 q-96 180 0 360 M90 70 q-130 230 0 460" fill="none" stroke="#F26A21" stroke-width="16" stroke-linecap="round"/><path d="M670 170 q60 130 0 260 M740 120 q96 180 0 360 M810 70 q130 230 0 460" fill="none" stroke="#F26A21" stroke-width="16" stroke-linecap="round"/></svg>
+  - kind: number
+    color: paper
+    before: "Calling back later is harder than it sounds."
+    number: "19%"
+    after: "of U.S. adults said they generally answer calls from *numbers they don't know.*"
+    source: "Pew Research Center, July 2020"
+    alt: 19 percent of U.S. adults said they generally answer calls from unknown numbers. Pew Research Center, 2020.
+  - kind: chat
+    color: navy
+    title: "What an AI receptionist sounds like"
+    lines:
+      - [ai, "Hi, thanks for calling. How can I help?"]
+      - [caller, "My water heater just died."]
+      - [ai, "Sorry to hear that. Is water leaking right now?"]
+      - [caller, "Yes!"]
+      - [ai, "I'm connecting you with the on-call technician."]
+    sub: "A made-up example."
+    alt: Made-up phone conversation in which an AI receptionist asks about a leak and connects the caller to an on-call technician.
+    seconds: 5.2
+  - kind: list
+    color: orange
+    title: "Behind the scenes, five steps"
+    items:
+      - ["It listens", "Speech becomes text"]
+      - ["It works out the request", "A language model reads the meaning"]
+      - ["It checks approved facts", "Hours, services, prices"]
+      - ["It acts", "Answers, books, or transfers"]
+      - ["It writes it down", "Your team gets a summary"]
+    alt: Five steps an AI receptionist follows. It listens, works out the request, checks approved facts, acts, and writes a summary.
+    seconds: 5
+  - kind: say
+    color: navy
+    title: "The catch: AI can be *wrong* and sound *sure.*"
+    sub: "The government's standards agency, NIST, calls it *confabulation.* It's why many setups stick to approved answers and hand off the rest."
+    source: "NIST Generative AI Profile, July 2024"
+    alt: AI can be wrong and sound sure. NIST calls this confabulation.
+    seconds: 4.4
+  - kind: end
+    color: blue
+    title: "Would you rather get voicemail or an AI?"
+    sub: "Tell us in the comments."
+    button: "Full guide: link in bio"
+    alt: Question slide asking whether you would rather get voicemail or an AI.
+captions:
+  instagram: |
+    Friday, 6:40 PM. The water heater just died, and the first three companies went to voicemail.
+
+    AI receptionists are built for that moment. Swipe to see what one says, what's happening behind the scenes, and the one limit worth knowing about.
+
+    Honest question: voicemail or AI, which would you rather get?
+
+    Full plain-English guide at the link in our bio.
+
+    #AIreceptionist #SmallBusiness #CustomerExperience #DallasBusiness
+  reel: |
+    What happens after hours when an AI picks up the phone. Voicemail or AI: which would you rather get?
+
+    Full guide at the link in our bio.
+
+    #AIreceptionist #SmallBusiness #CustomerExperience
+  linkedin: |
+    Only 19% of U.S. adults said they generally answer calls from numbers they don't recognize. (Pew Research Center, 2020)
+
+    That's what makes a missed call hard to recover. When a business calls back, it's usually the unknown number.
+
+    AI receptionists are one response. In plain English, here's what they do:
+
+    1. Listen, and turn speech into text
+    2. Work out what the caller needs
+    3. Check approved information
+    4. Answer, book, or transfer
+    5. Send the team a summary
+
+    They have a real limit, too. AI can state something false with complete confidence. NIST calls it confabulation, and it's why many setups keep the assistant to approved answers and hand everything else to a person.
+
+    We wrote a plain-English guide to how it all works, including the privacy questions that come up:
+    https://revolvingmindmedia.com/blog/how-ai-receptionists-work
+
+    When you call a business after hours, would you rather get voicemail or an AI?
+  facebook: |
+    You call a company at 6:40 on a Friday night. Would you rather get voicemail or an AI that can book you in?
+
+    Here's how AI receptionists work, what they're good at, and where they still need a person: https://revolvingmindmedia.com/blog/how-ai-receptionists-work

@@ -1,0 +1,77 @@
+name: How AI assistants decide which businesses to mention
+story_line: "Where do those three names come from?"
+reel: [1, 2, 3, 4, 5]
+slides:
+  - kind: hook
+    color: blue
+    title: "You asked AI for a plumber. It named three."
+    alt: Illustration of an AI search box with a question and three short answers, with other businesses faded below.
+    sub: "What about everybody else?"
+    art: >
+      <svg viewBox="0 0 900 600" font-family="Jak" font-weight="800"><rect x="40" y="0" width="820" height="120" rx="60" fill="#fff"/><text x="96" y="75" font-size="42" fill="#0A1530">Best plumber near me?</text><circle cx="796" cy="60" r="42" fill="#F26A21"/><path d="M796 80v-40M778 56l18-18 18 18" fill="none" stroke="#0A1530" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><g fill="#0A1530"><rect x="40" y="160" width="820" height="92" rx="24"/><rect x="40" y="268" width="820" height="92" rx="24"/><rect x="40" y="376" width="820" height="92" rx="24"/></g><g font-size="38" fill="#fff"><text x="130" y="219">Business one</text><text x="130" y="327">Business two</text><text x="130" y="435">Business three</text></g><g fill="#F26A21"><circle cx="88" cy="206" r="16"/><circle cx="88" cy="314" r="16"/><circle cx="88" cy="422" r="16"/></g><g fill="none" stroke="#fff" stroke-width="5" stroke-dasharray="14 14"><rect x="42" y="486" width="816" height="50" rx="18" opacity=".7"/><rect x="42" y="552" width="816" height="50" rx="18" opacity=".35"/></g></svg>
+  - kind: bars
+    color: paper
+    title: "Where AI gets its facts about local businesses"
+    rows: [["Business websites", 42], ["Google Business Profiles", 28.6], ["Yelp", 9.5]]
+    highlight: 0
+    sub: "Share of the sources AI tools cited."
+    source: "BrightLocal, 2026"
+    alt: Bar chart of sources AI tools cited for local businesses. Business websites 42 percent, Google Business Profiles 28.6 percent, Yelp 9.5 percent.
+    seconds: 5
+  - kind: number
+    color: navy
+    before: "It's a short list. ChatGPT named about"
+    number: "4"
+    after: "businesses per answer, on average. Google's AI Overviews named *2.5.*"
+    source: "BrightLocal, 2026"
+    alt: ChatGPT named about 4 businesses per answer on average, and Google's AI Overviews 2.5.
+  - kind: say
+    color: orange
+    title: "Ask again and *the list changes.*"
+    sub: "When the same question was repeated, only *20% to 33%* of the same businesses came back."
+    source: "BrightLocal, 2026"
+    alt: When the same question was repeated, only 20 to 33 percent of the same businesses came back.
+    seconds: 4.2
+  - kind: end
+    color: navy
+    title: "Ask an AI about *your* business. What does it say?"
+    sub: "Post the strangest answer in the comments."
+    button: "Full guide: link in bio"
+    alt: Question slide inviting readers to ask an AI about their own business.
+captions:
+  instagram: |
+    Ask an AI for a plumber and you get three or four names. So where do they come from?
+
+    Swipe: the biggest source in this 2026 study wasn't a review site or a directory. It was the business's own website.
+
+    Try it: ask an AI about your business, then post the strangest thing it says below.
+
+    Full guide with every source at the link in our bio.
+
+    #AIsearch #LocalSEO #SmallBusiness #DallasBusiness
+  reel: |
+    Where AI gets the names it gives you. Ask one about your own business and post the strangest answer.
+
+    Full guide at the link in our bio.
+
+    #AIsearch #LocalSEO #SmallBusiness
+  linkedin: |
+    When AI tools answered questions about local businesses, the source they cited most was the business's own website: 42% of citations.
+
+    Google Business Profiles came second at about 29%. Yelp was 9.5%. (BrightLocal, 2026, nearly 2 million citations)
+
+    Two other findings stood out:
+
+    • The list is short. ChatGPT named about 4 businesses per answer, and Google's AI Overviews 2.5.
+    • The list moves. When the same question was repeated, only 20% to 33% of the same businesses came back.
+
+    So one screenshot of an AI answer doesn't say much. A pattern over many answers says more.
+
+    Our plain-English guide explains how these answers get built, with every source linked:
+    https://revolvingmindmedia.com/blog/how-ai-assistants-decide-which-businesses-to-mention
+
+    Have you asked an AI about your own company? What did it get wrong?
+  facebook: |
+    Try this: ask ChatGPT or Google's AI about your business. What did it get right, and what did it get hilariously wrong?
+
+    Here's how AI assistants decide which local businesses to mention: https://revolvingmindmedia.com/blog/how-ai-assistants-decide-which-businesses-to-mention

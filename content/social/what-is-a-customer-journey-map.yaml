@@ -1,0 +1,78 @@
+name: What is a customer journey map?
+story_line: "One broken AC. One very hot homeowner. Can you spot where they give up?"
+reel: [1, 2, 3, 4, 5]
+slides:
+  - kind: hook
+    color: paper
+    title: "The AC dies in July. *Watch what happens next.*"
+    alt: Illustration of a broken air conditioner beside a blazing 97-degree sun.
+    sub: "One customer's trip from panic to loyalty, on a single line."
+    art: >
+      <svg viewBox="0 0 960 600"><circle cx="730" cy="250" r="150" fill="#F26A21"/><path d="M730 62v-44M862 118l34-34M918 250h40M862 382l34 34M730 438v44" stroke="#F26A21" stroke-width="18" stroke-linecap="round"/><rect x="0" y="130" width="530" height="240" rx="36" fill="#0A1530"/><rect x="40" y="284" width="450" height="18" rx="9" fill="#B9C5E3"/><rect x="40" y="320" width="450" height="18" rx="9" fill="#B9C5E3"/><circle cx="462" cy="186" r="16" fill="#F26A21"/><path d="M120 186l44 44M164 186l-44 44M250 186l44 44M294 186l-44 44" stroke="#fff" stroke-width="12" stroke-linecap="round"/><path d="M90 410q36 54 0 84q-36-30 0-84M260 440q36 54 0 84q-36-30 0-84M430 410q36 54 0 84q-36-30 0-84" fill="#2F5BFF"/><text x="742" y="286" text-anchor="middle" font-family="Sora" font-weight="700" font-size="104" fill="#0A1530">97°</text></svg>
+  - kind: journey
+    color: navy
+    title: "How it feels, *start to finish*"
+    points:
+      - ["Notices", "Hot", 0.42]
+      - ["Compares", "Unsure", 0.6]
+      - ["Calls", "Voicemail", 0.02]
+      - ["Waits", "Anxious", 0.45]
+      - ["Returns", "Relieved", 0.95]
+    sub: "The low point comes right when they're *ready to buy.*"
+    alt: Line chart of a made-up customer's feelings. They dip to the lowest point when their call goes to voicemail, then rise to relief.
+    seconds: 5.4
+  - kind: say
+    color: orange
+    title: "That line is a *customer journey map.*"
+    sub: "It shows what a customer does, thinks, and feels at every step, including the parts a business never sees."
+    alt: A customer journey map shows what a customer does, thinks, and feels at every step.
+    seconds: 4
+  - kind: bars
+    color: paper
+    title: "Plenty of companies make one. Fewer *use* it."
+    rows: [["Had made journey maps", 82], ["Used them effectively", 47]]
+    highlight: 1
+    source: "Gartner research from 2019, cited by Qualtrics"
+    alt: Bar chart. 82 percent of organizations had made journey maps and 47 percent used them effectively, according to 2019 Gartner research cited by Qualtrics.
+  - kind: end
+    color: navy
+    title: "Where's the low point in *your* customer's day?"
+    sub: "The first answer that comes to mind is often worth checking."
+    button: "Full guide: link in bio"
+    alt: Question slide asking where the low point is in your customer's day.
+captions:
+  instagram: |
+    It's 97 degrees. The AC just quit. They found you, read your reviews, called... and got voicemail.
+
+    Swipe to see that customer's whole day on one line. The lowest point lands right when they're ready to buy, and an ad report would never show it.
+
+    That line is a customer journey map. Where's the low point in yours?
+
+    Full guide with a worked example at the link in our bio.
+
+    #CustomerJourney #CustomerExperience #SmallBusiness #MarketingStrategy
+  reel: |
+    One broken AC, one customer, and the moment they almost gave up.
+
+    What a customer journey map is, in 20 seconds. Full guide at the link in our bio.
+
+    #CustomerJourney #CustomerExperience #SmallBusiness
+  linkedin: |
+    Ask three people at one company how customers find them, and you'll often get three different stories.
+
+    Marketing describes an ad. The front desk describes a phone call. The owner describes a referral. Each one is right about one piece.
+
+    A customer journey map puts the pieces on one page, from the customer's side.
+
+    Here's a made-up example. A homeowner's AC dies in July. They search, compare three companies, pick one, call, and get voicemail. The lowest point of the whole experience lands at the exact moment they're ready to buy, and an advertising report alone wouldn't show it.
+
+    Making a map is the easy part. In 2019 Gartner research cited by Qualtrics, 82% of organizations had created journey maps, but only 47% were using them effectively.
+
+    Our guide covers the five parts of a map, how teams build one, and the full worked example:
+    https://revolvingmindmedia.com/blog/what-is-a-customer-journey-map
+
+    Where do you think your customers hit their low point?
+  facebook: |
+    Your AC dies on a 97-degree day. You find a company, like their reviews, call... and get voicemail. What do you do next?
+
+    That moment is what a customer journey map is made to catch. Here's how one works: https://revolvingmindmedia.com/blog/what-is-a-customer-journey-map

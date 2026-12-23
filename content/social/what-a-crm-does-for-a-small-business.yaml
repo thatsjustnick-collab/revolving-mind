@@ -1,0 +1,92 @@
+name: What a CRM actually does
+story_line: "Four notes. Zero answers. One very annoyed customer."
+reel: [1, 2, 4, 3, 5, 6]
+slides:
+  - kind: hook
+    color: orange
+    title: "Your CRM right now:"
+    alt: Illustration of four overlapping sticky notes with scribbled customer reminders.
+    sub: "It works great, until two people need the same note."
+    art: >
+      <svg viewBox="0 0 900 620" font-family="Jak" font-weight="800" fill="#0A1530"><g transform="rotate(-7 230 180)"><rect x="60" y="20" width="350" height="300" fill="#fff"/><text x="92" y="104" font-size="44">Call Dana??</text><text x="92" y="166" font-size="34" font-weight="600">(she called twice)</text><path d="M92 214h230M92 254h170" stroke="#B9C5E3" stroke-width="10"/></g><g transform="rotate(5 660 170)"><rect x="480" y="0" width="360" height="300" fill="#0A1530"/><g fill="#fff"><text x="514" y="90" font-size="46">Quote: Mike</text><text x="514" y="150" font-size="34" font-weight="600">which Mike?</text></g><path d="M514 200h240M514 240h150" stroke="#F26A21" stroke-width="10"/></g><g transform="rotate(4 290 460)"><rect x="110" y="330" width="380" height="270" fill="#16295A"/><g fill="#fff"><text x="146" y="416" font-size="44">555-01... ?</text><text x="146" y="474" font-size="34" font-weight="600">coffee got the rest</text></g><circle cx="412" cy="546" r="40" fill="none" stroke="#F26A21" stroke-width="12"/></g><g transform="rotate(-5 690 460)"><rect x="530" y="320" width="330" height="270" fill="#fff"/><text x="562" y="406" font-size="44">Follow up!!</text><text x="562" y="464" font-size="34" font-weight="600">with who</text></g></svg>
+  - kind: compare
+    color: navy
+    title: "Same customer. *Two very different days.*"
+    columns:
+      - name: "Sticky notes"
+        items: ["Who called?", "What did we quote?", "Did anyone reply?", "Ask Sam. Sam's out."]
+      - name: "A CRM"
+        items: ["Dana, called Tuesday", "Quote sent Wednesday", "Follow-up due Friday", "Anyone can see it"]
+    sub: "CRM means customer relationship management."
+    alt: Comparison of sticky notes and a CRM. The notes raise questions, while the CRM shows who called, the quote, and the follow-up date.
+    seconds: 5
+  - kind: bars
+    color: paper
+    title: "Bigger companies are far more likely to use one"
+    rows: [["Large (250+ people)", 65], ["Small (10 to 49 people)", 25]]
+    highlight: 1
+    source: "Eurostat, EU enterprises, 2025"
+    alt: Bar chart. 65 percent of large EU enterprises used CRM software in 2025, compared with 25 percent of small ones.
+  - kind: list
+    color: orange
+    title: "A CRM answers four questions"
+    items:
+      - ["Who are they?", "And how did they find you"]
+      - ["What's happened so far?", "Calls, emails, quotes, purchases"]
+      - ["What's open right now?", "Every deal still in progress"]
+      - ["What's next, and who owns it?", "One task, one name"]
+    alt: Four questions a CRM answers. Who are they, what has happened, what is open, and what is next.
+    seconds: 4.8
+  - kind: say
+    color: navy
+    title: "The hard part isn't the software. *It's the habit.*"
+    sub: "A shared record only works when everybody uses it. That's one reason small teams often keep the required fields short."
+    alt: The hard part of a CRM is the habit, not the software.
+    seconds: 4
+  - kind: end
+    color: paper
+    title: "Where does your team keep customer notes?"
+    sub: "Sticky notes count. No judgment."
+    button: "Full guide: link in bio"
+    alt: Question slide asking where your team keeps customer notes.
+captions:
+  instagram: |
+    "Call Dana??" is not a system. (We've all written that note.)
+
+    Swipe for what a CRM really does, minus the jargon: the four questions it answers, and why the software is the easy part.
+
+    Where does your team keep customer notes? Sticky notes count. No judgment.
+
+    Full plain-English guide at the link in our bio.
+
+    #CRM #SmallBusinessOwner #SmallBusinessTips #DallasBusiness
+  reel: |
+    Tag the person with the sticky notes on their monitor.
+
+    What a CRM really does, in plain English. Full guide at the link in our bio.
+
+    #CRM #SmallBusinessOwner #SmallBusinessTips
+  linkedin: |
+    A customer calls Tuesday. Someone writes the number on a sticky note. Thursday, the same customer calls again, talks to someone else, and starts over.
+
+    Nobody did anything wrong. The information just lived in too many places.
+
+    That's the gap a CRM closes. It answers four questions about everyone who has ever reached out:
+
+    • Who are they?
+    • What's happened so far?
+    • What's open right now?
+    • What's next, and who owns it?
+
+    In the EU, 65% of large companies used CRM software in 2025, compared with 25% of small ones (Eurostat). Larger teams have more people touching the same customer, so scattered notes cost them sooner.
+
+    The harder part tends to be the habit, not the software. A shared record only helps when everyone uses it.
+
+    Our plain-English guide covers pipelines, automation, and how customer data gets protected:
+    https://revolvingmindmedia.com/blog/what-a-crm-does-for-a-small-business
+
+    Where do your customer notes live today?
+  facebook: |
+    Be honest: is your customer system a CRM, a spreadsheet, or a sticky note that says "Call Dana??"
+
+    Here's what a CRM actually does for a small business, in plain English: https://revolvingmindmedia.com/blog/what-a-crm-does-for-a-small-business

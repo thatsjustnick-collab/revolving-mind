@@ -30,3 +30,7 @@ A second scheduled task runs on the 3rd of every month (Central). It follows `SE
 `tools/seo_audit.py`, makes the safe fixes, refreshes aging posts, checks whether the site shows up for key searches,
 and saves a report to `reports/seo/`. Every January, April, July, and October it also does a deeper quarterly review.
 Anything involving prices, legal pages, or brand is proposed in the report, never changed automatically.
+
+## Social kits
+
+`SOCIAL.md` has the rules. Each post has `content/social/<slug>.yaml`, and `python3 tools/social.py <slug> <out-folder>` makes the carousel, LinkedIn PDF, Story, Reel, and captions. Finished files are sent to Nick, not stored here.
