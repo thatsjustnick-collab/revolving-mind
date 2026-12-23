@@ -1,59 +1,45 @@
-name: How AI receptionists work
+name: "How AI receptionists work"
 story_line: "What happens next with an AI receptionist, step by step."
 music: cool
-reel: [1, 2, 3, 4, 5, 6]
 slides:
-  - kind: hook
-    sound: ring
-    color: navy
-    title: "It's 6:40 on Friday. *Nobody picks up.*"
-    alt: Illustration of a ringing phone with an incoming call at 6:40 PM.
-    sub: "A look at what AI receptionists do in that moment."
-    art: >
-      <svg viewBox="0 0 900 600"><g class="ring"><rect x="300" y="0" width="300" height="600" rx="54" fill="#16295A" stroke="#fff" stroke-width="10"/><rect x="400" y="24" width="100" height="22" rx="11" fill="#fff"/><text x="450" y="160" text-anchor="middle" font-family="Sora" font-weight="700" font-size="84" fill="#fff">6:40</text><rect x="326" y="220" width="248" height="104" rx="24" fill="#F26A21"/><text x="450" y="264" text-anchor="middle" font-family="Jak" font-weight="800" font-size="30" fill="#0A1530">Incoming call</text><text x="450" y="302" text-anchor="middle" font-family="Jak" font-weight="600" font-size="25" fill="#0A1530">New customer</text><circle cx="380" cy="470" r="50" fill="#fff"/><circle cx="520" cy="470" r="50" fill="#F26A21"/></g><path d="M230 170 q-60 130 0 260 M160 120 q-96 180 0 360 M90 70 q-130 230 0 460" fill="none" stroke="#F26A21" stroke-width="16" stroke-linecap="round"/><path d="M670 170 q60 130 0 260 M740 120 q96 180 0 360 M810 70 q130 230 0 460" fill="none" stroke="#F26A21" stroke-width="16" stroke-linecap="round"/></svg>
-  - kind: number
-    color: paper
-    before: "Calling back later is harder than it sounds."
-    number: "19%"
-    after: "of U.S. adults said they generally answer calls from *numbers they don't know.*"
+  - title: "It's 6:40 on Friday. Nobody picks up."
+    size: 104
+    corner: "Swipe"
+    sound: "ring"
+    seconds: 3.4
+    alt: "A bright orange desk phone ringing under a wall clock that reads 6:40."
+  - title: "Only 19% of U.S. adults generally answer unknown numbers."
+    sub: "So calling back later is harder than it sounds."
     source: "Pew Research Center, July 2020"
-    alt: 19 percent of U.S. adults said they generally answer calls from unknown numbers. Pew Research Center, 2020.
-  - kind: chat
-    color: navy
-    title: "What an AI receptionist sounds like"
-    lines:
-      - [ai, "Hi, thanks for calling. How can I help?"]
-      - [caller, "My water heater just died."]
-      - [ai, "Sorry to hear that. Is water leaking right now?"]
-      - [caller, "Yes!"]
-      - [ai, "I'm connecting you with the on-call technician."]
-    sub: "A made-up example."
-    alt: Made-up phone conversation in which an AI receptionist asks about a leak and connects the caller to an on-call technician.
-    seconds: 5.2
-  - kind: list
-    color: orange
-    title: "Behind the scenes, five steps"
-    items:
-      - ["It listens", "Speech becomes text"]
-      - ["It works out the request", "A language model reads the meaning"]
-      - ["It checks approved facts", "Hours, services, prices"]
-      - ["It acts", "Answers, books, or transfers"]
-      - ["It writes it down", "Your team gets a summary"]
-    alt: Five steps an AI receptionist follows. It listens, works out the request, checks approved facts, acts, and writes a summary.
+    size: 80
+    clear: 410
+    seconds: 4.2
+    fx: "count"
+    hits: [0.2]
+    alt: "One hundred small telephone handsets in rows. Nineteen are orange and lifted, the rest are cream."
+  - title: "The same call, answered by an AI."
+    corner: "A made-up call."
+    clear: 350
     seconds: 5
-  - kind: say
-    color: navy
-    title: "The catch: AI can be *wrong* and sound *sure.*"
-    sub: "The government's standards agency, NIST, calls it *confabulation.* It's why many setups stick to approved answers and hand off the rest."
-    source: "NIST Generative AI Profile, July 2024"
-    alt: AI can be wrong and sound sure. NIST calls this confabulation.
+    fx: "chat"
+    hits: [0.66, 1.28, 1.9, 2.52, 3.14]
+    alt: "Speech bubbles from a made-up call. AI: Hi, how can I help? Caller: My water heater just died! AI: Is water leaking right now? Caller: Yes. AI: Getting you the on-call tech."
+  - title: "Behind the scenes, it takes five steps."
     seconds: 4.4
-  - kind: end
-    color: blue
-    title: "Would you rather get voicemail or an AI?"
-    sub: "Tell us in the comments."
-    button: "Full guide: link in bio"
-    alt: Question slide asking whether you would rather get voicemail or an AI.
+    hits: [0.35, 0.69, 1.03, 1.37, 1.71]
+    alt: "A tower of five blocks: 1 Listens, 2 Works it out, 3 Checks the facts, 4 Acts, 5 Writes it down."
+  - title: "The catch: AI can be wrong and sound sure."
+    sub: "The standards agency NIST calls it confabulation."
+    source: "NIST Generative AI Profile, July 2024"
+    seconds: 4.4
+    hits: [0.35, 0.55, 0.75, 0.95, 1.3]
+    alt: "Big 3D numbers read 2 + 2 = 5, and the 5 is wearing a first-place ribbon."
+  - title: "Which would you rather get?"
+    sub: "Pick one in the comments."
+    corner: "Full guide: link in bio"
+    seconds: 3.8
+    hits: [0.6, 1.3]
+    alt: "Two large push buttons. The black one says Voicemail and the orange one says AI."
 captions:
   instagram: |
     Friday, 6:40 PM. The water heater just died, and the first three companies went to voicemail.

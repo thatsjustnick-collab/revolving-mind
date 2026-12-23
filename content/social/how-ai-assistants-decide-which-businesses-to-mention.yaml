@@ -1,45 +1,43 @@
-name: How AI assistants decide which businesses to mention
+name: "How AI assistants decide which businesses to mention"
 story_line: "Where do those three names come from?"
 music: pulse
-reel: [1, 2, 3, 4, 5]
 slides:
-  - kind: hook
-    sound: typing
-    color: blue
-    title: "You asked AI for a plumber. It named three."
-    alt: Illustration of an AI search box with a question and three short answers, with other businesses faded below.
-    sub: "What about everybody else?"
-    art: >
-      <svg viewBox="0 0 900 600" font-family="Jak" font-weight="800"><rect x="40" y="0" width="820" height="120" rx="60" fill="#fff"/><text x="96" y="75" font-size="42" fill="#0A1530">Best plumber near me?</text><circle cx="796" cy="60" r="42" fill="#F26A21"/><path d="M796 80v-40M778 56l18-18 18 18" fill="none" stroke="#0A1530" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><g fill="#0A1530"><rect x="40" y="160" width="820" height="92" rx="24"/><rect x="40" y="268" width="820" height="92" rx="24"/><rect x="40" y="376" width="820" height="92" rx="24"/></g><g font-size="38" fill="#fff"><text x="130" y="219">Business one</text><text x="130" y="327">Business two</text><text x="130" y="435">Business three</text></g><g fill="#F26A21"><circle cx="88" cy="206" r="16"/><circle cx="88" cy="314" r="16"/><circle cx="88" cy="422" r="16"/></g><g fill="none" stroke="#fff" stroke-width="5" stroke-dasharray="14 14"><rect x="42" y="486" width="816" height="50" rx="18" opacity=".7"/><rect x="42" y="552" width="816" height="50" rx="18" opacity=".35"/></g></svg>
-  - kind: bars
-    color: paper
-    title: "Where AI gets its facts about local businesses"
-    rows: [["Business websites", 42], ["Google Business Profiles", 28.6], ["Yelp", 9.5]]
-    highlight: 0
+  - title: "You asked AI for a plumber. It named three."
+    size: 100
+    corner: "Swipe"
+    sound: "typing"
+    seconds: 3.4
+    clear: 460
+    alt: "Rows of gray plungers. Only three of them are bright orange."
+  - title: "Where AI gets its facts about local businesses"
     sub: "Share of the sources AI tools cited."
     source: "BrightLocal, 2026"
-    alt: Bar chart of sources AI tools cited for local businesses. Business websites 42 percent, Google Business Profiles 28.6 percent, Yelp 9.5 percent.
-    seconds: 5
-  - kind: number
-    color: navy
-    before: "It's a short list. ChatGPT named about"
-    number: "4"
-    after: "businesses per answer, on average. Google's AI Overviews named *2.5.*"
+    size: 84
+    clear: 390
+    seconds: 4.8
+    fx: "count"
+    hits: [0.15]
+    alt: "Three pipes as a bar chart. Business websites 42 percent, Google Business Profile 28.6 percent, Yelp 9.5 percent."
+  - title: "ChatGPT names about four businesses per answer."
+    sub: "Google's AI Overviews name 2.5, on average."
     source: "BrightLocal, 2026"
-    alt: ChatGPT named about 4 businesses per answer on average, and Google's AI Overviews 2.5.
-  - kind: say
-    color: orange
-    title: "Ask again and *the list changes.*"
-    sub: "When the same question was repeated, only *20% to 33%* of the same businesses came back."
-    source: "BrightLocal, 2026"
-    alt: When the same question was repeated, only 20 to 33 percent of the same businesses came back.
     seconds: 4.2
-  - kind: end
-    color: navy
-    title: "Ask an AI about *your* business. What does it say?"
+    hits: [0.45, 0.75, 1.05, 1.35]
+    clear: 520
+    alt: "Four orange plungers standing on a round podium."
+  - title: "Ask again and you get a different list."
+    sub: "Only 20% to 33% of the same businesses came back."
+    source: "BrightLocal, 2026"
+    clear: 400
+    seconds: 4.4
+    hits: [0.9, 1.2, 1.5, 1.8]
+    alt: "An orange gumball machine full of mixed gumballs, with four different colors rolling out."
+  - title: "Ask an AI about your own business."
     sub: "Post the strangest answer in the comments."
-    button: "Full guide: link in bio"
-    alt: Question slide inviting readers to ask an AI about their own business.
+    corner: "Full guide: link in bio"
+    clear: 370
+    seconds: 3.8
+    alt: "A crystal ball on an orange stand with a tiny storefront inside. The sign says: You?"
 captions:
   instagram: |
     Ask an AI for a plumber and you get three or four names. So where do they come from?

@@ -1,47 +1,42 @@
-name: What is a customer journey map?
+name: "What is a customer journey map?"
 story_line: "One broken AC. One very hot homeowner. Can you spot where they give up?"
 music: warm
-reel: [1, 2, 3, 4, 5]
 slides:
-  - kind: hook
-    sound: powerdown
-    color: paper
-    title: "The AC dies in July. *Watch what happens next.*"
-    alt: Illustration of a broken air conditioner beside a blazing 97-degree sun.
-    sub: "One customer's trip from panic to loyalty, on a single line."
-    art: >
-      <svg viewBox="0 0 960 600"><circle cx="730" cy="250" r="150" fill="#F26A21"/><path d="M730 62v-44M862 118l34-34M918 250h40M862 382l34 34M730 438v44" stroke="#F26A21" stroke-width="18" stroke-linecap="round"/><rect x="0" y="130" width="530" height="240" rx="36" fill="#0A1530"/><rect x="40" y="284" width="450" height="18" rx="9" fill="#B9C5E3"/><rect x="40" y="320" width="450" height="18" rx="9" fill="#B9C5E3"/><circle cx="462" cy="186" r="16" fill="#F26A21"/><path d="M120 186l44 44M164 186l-44 44M250 186l44 44M294 186l-44 44" stroke="#fff" stroke-width="12" stroke-linecap="round"/><path d="M90 410q36 54 0 84q-36-30 0-84M260 440q36 54 0 84q-36-30 0-84M430 410q36 54 0 84q-36-30 0-84" fill="#2F5BFF"/><text x="742" y="286" text-anchor="middle" font-family="Sora" font-weight="700" font-size="104" fill="#0A1530">97°</text></svg>
-  - kind: journey
-    color: navy
-    title: "How it feels, *start to finish*"
-    points:
-      - ["Notices", "Hot", 0.42]
-      - ["Compares", "Unsure", 0.6]
-      - ["Calls", "Voicemail", 0.02]
-      - ["Waits", "Anxious", 0.45]
-      - ["Returns", "Relieved", 0.95]
-    sub: "The low point comes right when they're *ready to buy.*"
-    alt: Line chart of a made-up customer's feelings. They dip to the lowest point when their call goes to voicemail, then rise to relief.
+  - title: "The AC dies in July. Now what?"
+    size: 108
+    corner: "Swipe"
+    sound: "powerdown"
+    seconds: 3.6
+    clear: 325
+    alt: "A broken air conditioner with X's for eyes hangs crooked and drips into an orange bucket."
+  - title: "How the customer feels, start to finish"
+    sub: "The low point hits when they're ready to buy."
+    corner: "A made-up customer."
+    size: 84
+    clear: 400
     seconds: 5.4
-  - kind: say
-    color: orange
-    title: "That line is a *customer journey map.*"
-    sub: "It shows what a customer does, thinks, and feels at every step, including the parts a business never sees."
-    alt: A customer journey map shows what a customer does, thinks, and feels at every step.
-    seconds: 4
-  - kind: bars
-    color: paper
-    title: "Plenty of companies make one. Fewer *use* it."
-    rows: [["Had made journey maps", 82], ["Used them effectively", 47]]
-    highlight: 1
+    hits: [0.3, 0.8, 1.4, 3.0, 3.9]
+    alt: "A roller coaster with signs along the track: It's hot, Who's good?, Voicemail, Waiting, Fixed. A sad passenger sits in an orange car at the bottom, under Voicemail."
+  - title: "That ride is a customer journey map."
+    sub: "It shows what a customer does, thinks and feels at every step."
+    seconds: 4.2
+    hits: [0.1, 0.8, 1.7]
+    alt: "An unfolded paper map with an orange dotted route that ends at an orange pin."
+  - title: "Plenty of companies make one. Fewer use it."
+    sub: "Made journey maps vs. used them effectively."
     source: "Gartner research from 2019, cited by Qualtrics"
-    alt: Bar chart. 82 percent of organizations had made journey maps and 47 percent used them effectively, according to 2019 Gartner research cited by Qualtrics.
-  - kind: end
-    color: navy
-    title: "Where's the low point in *your* customer's day?"
-    sub: "The first answer that comes to mind is often worth checking."
-    button: "Full guide: link in bio"
-    alt: Question slide asking where the low point is in your customer's day.
+    clear: 410
+    seconds: 4.4
+    fx: "count"
+    hits: [0.2]
+    alt: "Two drinking glasses. One is filled to 82 percent and labeled Made one. The other is filled to 47 percent and labeled Used it well."
+  - title: "Where's the low point in your customer's day?"
+    clear: 370
+    sub: "Your first answer is often worth checking."
+    corner: "Full guide: link in bio"
+    seconds: 3.8
+    hits: [0.4, 1.4]
+    alt: "Three cream balloons float while a sad orange balloon lies deflated on the floor."
 captions:
   instagram: |
     It's 97 degrees. The AC just quit. They found you, read your reviews, called... and got voicemail.

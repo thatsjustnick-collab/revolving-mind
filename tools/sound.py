@@ -71,7 +71,7 @@ def hook(name, d):
     if name == "paper":
         def p(i):
             t = T(.16); n = rng.standard_normal(len(t)); return ends(band(n, 500, 5200) * (np.exp(-60 * t) + .35 * np.exp(-((t - .05) / .012) ** 2)) + .9 * np.sin(2 * np.pi * (150 - 12 * i) * t) * np.exp(-48 * t), .001, .02)
-        return [(.3 + .26 * i, p(i), .5, (-.35, .35, -.25, .3)[i]) for i in range(4)]
+        return [(.3 + .15 * i, p(i % 4), .42, (-.35, .35, -.25, .3)[i % 4]) for i in range(14)]
     if name == "powerdown":
         t = T(1.35); f = 210 * np.exp(-1.5 * t) + 26; ph = 2 * np.pi * np.cumsum(f) / SR
         x = sum(np.sin(k * ph) / k for k in (1, 2, 3, 5)) * np.exp(-1.0 * t) + .25 * band(rng.standard_normal(len(t)), 300, 2400) * np.exp(-2.4 * t)

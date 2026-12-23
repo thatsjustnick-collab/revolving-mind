@@ -1,41 +1,42 @@
 # Social kit rules
 
-Every blog post gets a social kit: an Instagram carousel, a LinkedIn PDF of the same slides, a Story, an animated Reel, and captions. Write `content/social/<slug>.yaml`, then run `python3 tools/social.py <slug> <out-folder>`.
+Every blog post gets a social kit: an Instagram carousel, a LinkedIn PDF of the same slides, a Story, a Reel with sound, and captions. The pictures do the work. Words are a headline on top.
 
-## What makes a kit good
+## The look (keep it, it belongs to this brand only)
 
-- **One scene, not a summary.** Open on a moment a business owner recognizes (a ringing phone, a sticky note, a hot house). Never open with the article title or "Did you know."
-- **The first slide has to stop someone.** 4 to 10 words. The picture finishes the thought.
-- **One idea per slide.** 5 or 6 slides. If a slide needs a paragraph, cut it or split it.
-- **Each kit looks different.** Use a different hook color and a different mix of slide kinds from the last two kits. Draw a new illustration for every hook.
-- **End with a question people can answer in five words.** No sales pitch. "Full guide: link in bio" is the only prompt.
-- **Captions add something.** They don't repeat the slides. The first line works alone, since the rest is hidden. LinkedIn is longer and opens with a finding or a scene. Facebook is two or three sentences and a question.
-- 3 or 4 hashtags on Instagram, none on LinkedIn or Facebook.
+- **Staged 3D product photos.** Real objects on a seamless one-color set, with soft light and real shadows. Never flat drawings, icons, gradients, or a slide that is only text.
+- **One orange thing.** In each picture the orange object is the point. Everything else is cream, black, glass, or wood. (Many small things can share the job, like four plungers.)
+- **One set color per post,** different from the last two posts. Choices are in `WORLDS` in `tools/set3d.py`: pistachio, lilac, orchid, plum, stone, mint. Add muted new ones if needed.
+- **Never use** navy sets, coral, sky blue, or sunshine yellow sets, highlighter boxes, or cartoon illustrations. Those belong to Nick's other brands (Next Play is navy and orange, That's Just Good is flat cartoons in coral, sky and yellow).
+- **A visual joke or metaphor on every slide.** Plungers for plumbers. A toothbrush for habit. 2 + 2 = 5 wearing a first-place ribbon. A roller coaster for a customer's day. If the picture works without the headline, it's good. If it only decorates the headline, think again.
+- **Charts are objects:** stacks of paper, pipes, filled glasses. Heights must match the numbers exactly.
+
+## Words
+
+- Headline of 4 to 10 words, two lines if possible. At most one short supporting line.
+- Slide 1 opens on a moment a business owner recognizes, never the article title. The last slide asks a question people can answer in five words, with "Full guide: link in bio" in the corner. No sales pitch.
+- 5 or 6 slides. Captions add something and don't repeat the slides. LinkedIn is longer. 3 or 4 hashtags on Instagram, none on LinkedIn or Facebook.
 
 ## Rules that never bend
 
-- Every number comes from the published post and carries its source and year on the slide.
+- Every number comes from the published post and shows its source and year on the slide.
 - Made-up examples are labeled as made up. Educational, never advice, no promised results, no em-dashes, no emoji.
-- No client names, real people, other companies' logos, or known characters.
+- No client names, real people, other companies' logos, or known characters or toys.
 
-## Slide kinds
+## How to make one
 
-`hook` (title, art, sub), `number` (before, number, after, source), `bars` (title, rows, highlight, unit, source), `chat` (title, lines as [ai or caller, text], sub), `list` (title, items as [bold, detail]), `compare` (title, two columns), `journey` (title, points as [stage, feeling, height 0 to 1]), `say` (title, sub, optional art), `end` (title, sub, button).
+1. Write `content/social/<slug>.yaml`. Copy the newest one. Each slide has `title`, `sub`, `alt`, and optionally `source`, `corner` (small text at bottom right), `size` (headline size, 92 by default), `clear` (how far down the headline may reach before it meets the picture, 430 by default), `seconds` in the Reel, `fx` (`count` for numbers, `chat` for bubbles) and `hits` (seconds when something lands, so a sound plays).
+2. Write `content/social/scenes/<slug>.py` with `WORLD`, `MOVE` (seconds of movement in each scene), and one function per slide: `s1(t)`, `s2(t)`... `t` is seconds into the scene, and `None` means the finished pose. At `t = MOVE` everything must be in the finished pose. Add `k1(t)` if a scene repeats a few poses, so fewer frames are rendered. The toolkit is `tools/set3d.py`: `box`, `cyl`, `ball`, `lathe`, `tube`, `mesh`, `words`, `note`, `place`, `handset`, `tubepack`, `pop`, `drop`, `step`, `studio`. Read two existing scene files first. Build new objects for each post; don't reuse last week's.
+3. `python3 tools/social.py <slug> <out> --draft`, then open `draft.jpg`. Look for a headline touching the picture, objects cut off, sinking into the floor or floating by accident, unreadable labels, and anything dull. Fix and repeat until it looks like a real ad campaign. Expect several rounds.
+4. `python3 tools/social.py <slug> <out> --no-reel`, then open every finished slide and the Story.
+5. `python3 tools/social.py <slug> <out>` for the Reel. This takes 10 to 20 minutes, so run it in the background and check on it. If it stops, run it again: it continues where it left off. Look at 3 frames from every scene.
 
-Every slide needs `alt`. Optional: `color` (navy, paper, orange, blue) and `seconds` for the Reel. Wrap words in *asterisks* to accent them.
-
-`art` is an inline SVG about 900 by 600, drawn from simple solid shapes in navy #0A1530, #16295A, orange #F26A21, blue #2F5BFF, white, and #B9C5E3. Keep everything inside the viewBox. Give a group `class="ring"` to make it shake in the Reel.
+Needs `pip install --break-system-packages bpy numpy opencv-python-headless pyyaml pillow`, plus Playwright and ffmpeg.
 
 ## Sound
-
-Needs numpy (`pip install numpy --break-system-packages` if it is missing) and ffmpeg.
 
 Every Reel gets original music and effects from `tools/sound.py`. Nothing is sampled, so there is nothing to license. Scenes change on the beat.
 
 - `music:` at the top of the file: `bright`, `cool`, `warm`, or `pulse`. Use a different one from last week.
-- `sound:` on the hook: `ring` (phone), `paper` (notes slapping down), `powerdown` (a machine dying), `typing` (keys, then a reply), `knock`, `ding`, or `none`. If none fits the scene, add a new one to `hook()` in `tools/sound.py`.
-- The Reel must still make sense with the sound off, since many people watch that way.
-
-## Check before sending
-
-Open every slide, the Story, and at least one Reel frame per scene. Look for overlaps, cut-off text, and anything that looks odd. The script stops if text doesn't fit.
+- `sound:` on the first slide: `ring` (phone), `paper` (notes slapping down), `powerdown` (a machine dying), `typing` (keys, then a reply), `knock`, or `ding`. If none fits, add a new one to `hook()` in `tools/sound.py`, timed to the movement.
+- The Reel must still make sense with the sound off.
