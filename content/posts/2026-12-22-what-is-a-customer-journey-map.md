@@ -2,7 +2,7 @@
 title: "What Is a Customer Journey Map? A Simple Guide"
 slug: what-is-a-customer-journey-map
 date: 2026-12-22
-updated: 2026-12-22
+updated: 2026-12-28
 category: Strategy
 description: What a customer journey map is, the five parts most maps share, how teams build one, and a worked example for a local service business in plain English.
 keywords: customer journey map, customer journey stages, journey mapping, touchpoints, customer experience, marketing strategy, buyer journey
@@ -32,7 +32,7 @@ A customer journey map puts those pieces in one picture, told from the customer'
 
 A customer journey map is a visual timeline of the steps a person takes to reach a goal with a business, along with their thoughts and feelings at each step. The goal might be getting a leaking roof fixed, choosing a dentist, or renewing a membership.
 
-The important word is customer. An internal process chart shows what the business does. A journey map shows what the customer goes through, including the parts the business never sees, such as asking a neighbor for a recommendation or giving up on a slow website.
+The important word is customer. An internal process chart shows what the business does. A journey map shows what the customer goes through, including the parts the business never sees, such as asking a neighbor for a recommendation or giving up on a slow website. (A separate guide covers [why visitors leave a website](/blog/why-visitors-leave-a-website).)
 
 ## What are the stages of a customer journey?
 

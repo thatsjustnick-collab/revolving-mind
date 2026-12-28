@@ -32,7 +32,7 @@
   </url>
   <url>
     <loc>https://revolvingmindmedia.com/blog/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -51,6 +51,11 @@
     <priority>0.2</priority>
   </url>
   <url>
+    <loc>https://revolvingmindmedia.com/blog/why-visitors-leave-a-website</loc>
+    <lastmod>2026-12-28</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://revolvingmindmedia.com/blog/how-ai-receptionists-work</loc>
     <lastmod>2026-12-22</lastmod>
     <priority>0.7</priority>
@@ -62,12 +67,12 @@
   </url>
   <url>
     <loc>https://revolvingmindmedia.com/blog/what-is-a-customer-journey-map</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://revolvingmindmedia.com/blog/how-ai-assistants-decide-which-businesses-to-mention</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <priority>0.7</priority>
   </url>
 </urlset>
