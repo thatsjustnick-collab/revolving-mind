@@ -1,0 +1,85 @@
+name: "Why visitors leave a website"
+story_line: "Slow, unclear, cramped, or sketchy. Which one gets you?"
+music: skip
+slides:
+  - title: "You tap. You wait. You leave."
+    size: 108
+    sound: "loading"
+    seconds: 3.6
+    clear: 325
+    alt: "A sleepy snail with an orange spiral shell crawls along a giant loading bar."
+  - title: "Attention melts in about 10 seconds."
+    sub: "Those first moments decide a lot of visits."
+    source: "Nielsen Norman Group, 2011"
+    seconds: 3.8
+    clear: 400
+    hits: [0.4, 1.4, 2.4]
+    alt: "An orange popsicle melts upside down into a puddle beside a card that reads: Attention span."
+  - title: "Only 48% of mobile sites pass Google's three checks."
+    sub: "Loads fast, reacts fast, holds still."
+    source: "HTTP Archive, July 2025"
+    size: 84
+    clear: 400
+    seconds: 4.4
+    hits: [0.71, 0.93, 1.15, 1.37, 1.59, 1.81, 2.03]
+    alt: "Twenty-five phones in rows. Twelve orange phones with check marks are standing and thirteen cream phones have fallen over."
+  - title: "This is what tiny buttons feel like."
+    sub: "A comfortable one is about 9 mm wide, like a finger pad."
+    source: "Google web.dev, 2020"
+    seconds: 4.2
+    clear: 400
+    hits: [0.55, 1.3]
+    alt: "An orange boxing glove on a spring punches a phone covered in tiny buttons."
+  - title: "Surprise fees. Goodbye, customer."
+    sub: "40% of U.S. shoppers who quit a purchase blamed extra costs."
+    source: "Baymard, 2026, excl. browsing"
+    seconds: 4.4
+    clear: 400
+    hits: [0.2, 0.8, 1.4, 2.0, 2.5]
+    alt: "An orange cash register prints a very long receipt full of made-up fees that runs down the counter and across the floor."
+  - title: "What makes you leave a website?"
+    sub: "One word. Go."
+    corner: "Full guide: link in bio"
+    seconds: 4
+    clear: 380
+    hits: [0.5, 1.0]
+    alt: "A wall with an orange door marked Open. Right beside it is a hole in the shape of a person who ran straight through."
+captions:
+  instagram: |
+    They didn't dislike your business. They just never saw it load.
+
+    Most people leave a website for one of four reasons: it's slow, it's unclear, it's a pain on a phone, or something feels off. The snail is only the first one.
+
+    What makes you close a site? One word in the comments.
+
+    Full plain-English guide at the link in our bio.
+
+    #UXDesign #WebsiteTips #SmallBusinessOwner #DallasBusiness
+  reel: |
+    Somewhere, a snail is loading a homepage.
+
+    Why people leave websites, in 24 seconds. What makes you close one? One word in the comments.
+
+    Full plain-English guide at the link in our bio.
+
+    #UXDesign #WebsiteTips #SmallBusinessOwner
+  linkedin: |
+    Someone finds your business, taps the link, waits, and goes back to the search results. You never hear about it.
+
+    Those quiet exits are what UX (user experience) work tries to explain. The usual reasons are ordinary:
+
+    1. The page is slow. In July 2025 data, 48% of mobile websites met all three of Google's Core Web Vitals targets. (HTTP Archive)
+    2. The message is unclear. The first 10 seconds or so carry most of the risk. (Nielsen Norman Group, 2011)
+    3. It's awkward on a phone. A comfortable touch target is about 9 mm, roughly a finger pad. (Google web.dev, 2020)
+    4. Something feels off. Among U.S. shoppers who abandoned a purchase, not counting those just browsing, 40% blamed extra costs. (Baymard Institute, 2026)
+
+    One more thing worth knowing: a bounce isn't always bad. Someone who finds your phone number in eight seconds and calls you counts as one, too.
+
+    Our guide covers what bounce rate really measures and how teams find out why people leave:
+    https://revolvingmindmedia.com/blog/why-visitors-leave-a-website
+
+    What makes you close a website?
+  facebook: |
+    Be honest: how long do you give a slow website before you hit the back button?
+
+    Here's why people leave websites, what "bounce rate" really means, and how teams figure out what went wrong: https://revolvingmindmedia.com/blog/why-visitors-leave-a-website

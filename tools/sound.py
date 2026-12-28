@@ -1,14 +1,14 @@
 """Original music for Reels, played by real recorded instruments (tools/band, all public domain CC0), plus sound effects.
 
 make(path, scenes, mood, bpm) where scenes = [{"kind", "start", "dur", "events": [seconds], "sound": name}]
-Moods: bright, cool, warm, pulse.  Hook sounds: ring, paper, powerdown, typing, knock, ding, none.
+Moods: bright, cool, warm, pulse, skip.  Hook sounds: ring, paper, powerdown, typing, loading, knock, ding, none.
 """
 import wave
 import numpy as np
 
 SR = 44100
 rng = np.random.default_rng(7)
-MOODS = {"bright": (112,), "cool": (104,), "warm": (96,), "pulse": (120,)}  # beats per minute. SONGS below has the notes.
+MOODS = {"bright": (112,), "cool": (104,), "warm": (96,), "pulse": (120,), "skip": (112,)}  # beats per minute. SONGS below has the notes.
 hz = lambda m: 440 * 2 ** ((m - 69) / 12)
 T = lambda d: np.arange(int(d * SR)) / SR
 
@@ -78,6 +78,9 @@ def hook(name, d):
     if name == "knock":
         t = T(.2); x = ends(np.sin(2 * np.pi * 170 * t) * np.exp(-34 * t) + .5 * band(rng.standard_normal(len(t)), 300, 1800) * np.exp(-70 * t), .001, .02)
         return [(.2 + .2 * i, x, .6, 0) for i in range(3)]
+    if name == "loading":  # three hopeful dots, over and over, each time lower and slower, then giving up
+        t = T(.55); f = 330 * np.exp(-1.6 * t) + 70; sad = ends((np.sin(2 * np.pi * np.cumsum(f) / SR) + .3 * np.sin(4 * np.pi * np.cumsum(f) / SR)) * np.exp(-3.2 * t), .01, .1)
+        return [(.15 + r * .95 + i * (.17 + .03 * r), pluck(76 - 4 * r + 2 * i, .5), .3, (-.3, 0, .3)[i]) for r in range(3) for i in range(3)] + [(2.72, sad, .4, 0)]
     if name == "ding": return [(.2, ding(84), .32, 0), (.42, ding(88), .28, 0)]
     return []
 
@@ -142,6 +145,12 @@ SONGS = {
   kick=[0, 4, 8, 12], snare=[4, 12], ghost=[15], hat=[2, 6, 10, 14], open=[], tamb=range(2, 16, 4), shaker=True, cowbell=[0, 6, 12],
   lead="trumpet", under="trombone", lg=.3, A=["", "8:D5 10:E5 11:G5 14:E5", "", "8:A5 10:G5 11:Gb5 14:D5"], B=["0:E5:2.4 3:E5 6:G5:2.4 10:A5 12:B5:3", "0:B5:2.4 3:A5 6:G5:2.4 10:A5 12:G5 14:D5", "0:E5:2.4 3:E5 6:G5:2.4 10:A5 12:G5:3", "0:Gb5:2.4 3:Gb5 6:A5:2.4 10:B5 12:A5 14:Gb5"],
   color=("marimba", ["0:E5 3:B4 6:G4 8:E5 11:B4 14:G4", "0:D5 3:B4 6:G4 8:D5 11:B4 14:G4", "0:E5 3:C5 6:G4 8:E5 11:C5 14:G4", "0:D5 3:A4 6:Gb4 8:D5 11:A4 14:Gb4"], .15), end="E3 B3 E4 G4 B4 E5"),
+ # sunny island bounce in F: F6, Dm7, Gm7, C7. Marimba up front, trombone joins for the second half
+ "skip": dict(swing=.06, bass="ebass", bg=.6, line=["0:F1:3 6:C2:2 8:F2:2 11:C2:1.5 14:A1:2", "0:D2:3 6:A1:2 8:D2:2 11:F2:1.5 14:D2:2", "0:G1:3 6:D2:2 8:G2:2 11:D2:1.5 14:Bb1:2", "0:C2:3 6:G1:2 8:C2:2 11:E2:1.5 14:G1:2"],
+  chords=["F4 A4 C5 D5", "F4 A4 C5 D5", "F4 G4 Bb4 D5", "E4 G4 Bb4 C5"], keys="piano", hit=[(2, 1), (6, 1), (10, 1), (14, 1)], kg=.2,
+  kick=[0, 6, 8, 14], snare=[], ghost=[4, 12], hat=[2, 6, 10, 14], open=[], rim=[0, 3, 6, 10, 12], tamb=[4, 12], bongo=[(3, "h"), (5, "h"), (7, "l"), (13, "h"), (15, "l")], shaker=True, cowbell=[0, 4, 8, 12],
+  lead="marimba", under="trombone", lg=.42, A=["0:C5 3:F5 6:A5:2 10:G5 12:F5", "0:D5 3:F5 6:A5:2 10:F5 12:D5", "0:D5 3:G5 6:Bb5:2 10:A5 12:G5", "0:G5 3:E5 6:C5:2 10:D5 12:E5 14:G5"], B=["0:A5 2:C6 3:A5 6:F5:2 8:A5 11:C6 14:A5", "0:A5 2:D6 3:A5 6:F5:2 8:D5 11:F5 14:A5", "0:Bb5 2:D6 3:Bb5 6:G5:2 8:Bb5 11:D6 14:Bb5", "0:C6 3:Bb5 6:G5:2 8:E5 10:G5 12:Bb5 14:G5"],
+  color=("pizz", ["4:A4 7:C5 12:F4", "4:A4 7:D5 12:F4", "4:Bb4 7:D5 12:G4", "4:Bb4 7:E5 12:G4"], .16), end="F2 C3 F3 A3 C4 D4 F4"),
 }
 
 def make(path, scenes, mood="bright"):
