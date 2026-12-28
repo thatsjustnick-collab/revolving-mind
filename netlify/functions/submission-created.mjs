@@ -1,7 +1,8 @@
 // Runs automatically every time someone submits a Netlify form on the site.
 // Sends two branded emails through Resend (resend.com):
 //   1. A lead alert to the Revolving Mind Media team
-//   2. A confirmation to the person who filled out the form
+//   2. A confirmation to the person who filled out the form. It never repeats what they typed, because anyone can
+//      enter someone else's address, and that would let strangers send messages from our domain.
 // The website grader form sends the full report instead of the confirmation.
 //
 // Environment variables (set in Netlify > Project configuration > Environment variables):
@@ -34,7 +35,9 @@ const FONT = "'Plus Jakarta Sans','Helvetica Neue',Helvetica,Arial,sans-serif";
 const esc = (v) =>
   String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const nl2br = (v) => esc(v).replace(/\r?\n/g, "<br>");
-const firstName = (n) => (String(n || "").trim().split(/\s+/)[0] || "there");
+// Only letters, so nobody can use the confirmation email to send a stranger a link or an ad in the name field.
+const firstName = (n) => (String(n || "").trim().split(/\s+/)[0].match(/^[\p{L}\p{M}'\u2019-]{1,30}$/u) || ["there"])[0];
+const oneLine = (v) => String(v || "").replace(/[\r\n\t]+/g, " ").trim().slice(0, 80);
 const validEmail = (e) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(e || "").trim());
 
 function received(iso) {
@@ -138,7 +141,7 @@ export function buildLeadAlert(d, createdAt) {
     <p style="margin:18px 0 0;font-size:13px;color:${C.muted};">Hitting reply on this email also goes straight to ${name}. <a href="${NETLIFY_FORMS}" style="color:${C.orange};">See all submissions</a></p>`;
 
   return {
-    subject: `New ${(d.inquiry_type || "website").toLowerCase()} inquiry from ${d.name || "your website"}`,
+    subject: `New ${(oneLine(d.inquiry_type) || "website").toLowerCase()} inquiry from ${oneLine(d.name) || "your website"}`,
     html: frame({
       preheader: `${d.name || "Someone"} sent a ${d.inquiry_type || "website"} inquiry. ${msg.slice(0, 90)}`,
       inner,
@@ -151,7 +154,6 @@ export function buildLeadAlert(d, createdAt) {
 // 2. Confirmation for the person who filled out the form
 export function buildAutoReply(d) {
   const first = esc(firstName(d.name));
-  const msg = String(d.message || "").trim();
   const type = String(d.inquiry_type || "");
   const lines = {
     "Website": "We'll look at your current site and goals and come back with the right package, a fixed price, and a launch date.",
@@ -185,7 +187,6 @@ export function buildAutoReply(d) {
       ${step(2, "We reach out", "Expect a reply within one business day to set up a quick call.")}
       ${step(3, "We build the plan", "You get a clear recommendation, not a sales pitch.")}
     </table>
-    ${msg ? `${label("What you sent us")}${quote(nl2br(msg))}` : ""}
     ${button(SITE + "/pricing", "See our pricing")}
     <p style="margin:18px 0 0;font-size:14px;color:${C.muted};">Need to add something? Just reply to this email.</p>`;
 
@@ -196,7 +197,7 @@ export function buildAutoReply(d) {
       inner,
       footer: `<strong style="color:${C.ink};">Revolving Mind Media</strong><br>Boutique marketing agency &middot; Dallas, Texas<br><a href="${SITE}" style="color:${C.muted};">revolvingmindmedia.com</a><br><br>You're receiving this because you contacted us through our website.`,
     }),
-    text: `Thanks, ${firstName(d.name)}. We got your message.\n\nA real person reads every inquiry, and you'll hear from us within one business day.\n\n${next}\n\n${msg ? `What you sent us:\n${msg}\n\n` : ""}Revolving Mind Media\nDallas, Texas\n${SITE}`,
+    text: `Thanks, ${firstName(d.name)}. We got your message.\n\nA real person reads every inquiry, and you'll hear from us within one business day.\n\n${next}\n\nRevolving Mind Media\nDallas, Texas\n${SITE}`,
   };
 }
 

@@ -6,3 +6,16 @@
 
 [functions]
   directory = "netlify/functions"
+
+# Security headers for every page. If a new outside service is added (analytics, a booking tool, a video), its address
+# (Google Analytics and the booking link will need this too; the sha256 value allows the one small inline script.)
+# must be added to Content-Security-Policy or browsers will block it.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'sha256-5B6DZQTNWFi1NHoNQww8OJBaa66RuGawIb+Wh7f6MYA='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests"
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=()"
+    Cross-Origin-Opener-Policy = "same-origin"
